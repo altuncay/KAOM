@@ -147,6 +147,23 @@ test('KAOM Style 2/1 lessons follow the PDF order and render suit symbols', () =
   assert.ok(optionA.paragraphs.some(text => text.includes('2♦ = D')));
   assert.ok(optionB.paragraphs.some(text => text.includes('1NT – DBL – pas – pas')));
   assert.ok(lessonFourteen.groups.indexOf(optionB) === lessonFourteen.groups.indexOf(optionA) + 1);
+  const lessonSixteen = lessons[15];
+  assert.equal(lessonSixteen.groups.length, 10);
+  const sixteenLabels = lessonSixteen.groups.map(group => group.label);
+  assert.ok(sixteenLabels.includes('2M–2NT: açıcının elini sorgulama'));
+  assert.ok(sixteenLabels.includes('2♥–2♠: 1 tur forcing'));
+  assert.ok(sixteenLabels.includes('Açanın 3♣/3♦ cevabı ve devamı'));
+  assert.ok(sixteenLabels.includes('2♥/2♠ açışına kontr gelirse'));
+  assert.ok(sixteenLabels.includes('2♥/2♠ açışına rakip araya girerse'));
+  const minorOpenerContinuation = lessonSixteen.groups.find(group =>
+    group.label === 'Açanın devamı: minör desteği ve dağılım');
+  const doubledOpening = lessonSixteen.groups.find(group =>
+    group.label === '2♥/2♠ açışına kontr gelirse');
+  const opponentIntervention = lessonSixteen.groups.find(group =>
+    group.label === '2♥/2♠ açışına rakip araya girerse');
+  assert.ok(minorOpenerContinuation.paragraphs.some(text => text.includes('4maj')));
+  assert.ok(doubledOpening.paragraphs.some(text => text.includes('SOS 5-4-4')));
+  assert.ok(opponentIntervention.paragraphs.some(text => text.includes('ceza')));
   const firstHand = lessons[0].groups.find(group => group.paragraphs.includes('1♠ - 1NT'));
   assert.ok(firstHand.paragraphs.includes('2x – 2♠ ; 5-7 p fitli el ya da 2443 tarz bir el de olabilir'));
   const secondHand = lessons[0].groups.find(group => group.paragraphs.includes('1♥-3♥'));

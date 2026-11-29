@@ -357,6 +357,71 @@ def lesson_fourteen_layout(groups):
     return [*groups[:-1], *rebuilt]
 
 
+def lesson_sixteen_layout(paragraphs):
+    forcing_intro, balanced_reply = paragraphs[1].splitlines()
+    minor_reply, spade_invitation = paragraphs[2].splitlines()
+    minor_details, doubled_opening = paragraphs[7].splitlines()
+    doubled_heading, doubled_details = doubled_opening.split(
+        " Herhangi bir konuşma", 1,
+    )
+    if len(paragraphs) != 11:
+        raise ValueError("Unexpected source structure in topic 16")
+
+    return [
+        {
+            "kind": "example",
+            "label": "2M–2NT: açıcının elini sorgulama",
+            "paragraphs": [paragraphs[0]],
+        },
+        {
+            "kind": "text",
+            "label": "2♥–2♠: 1 tur forcing",
+            "paragraphs": [forcing_intro],
+        },
+        {
+            "kind": "example",
+            "label": "Açanın 2NT cevabı",
+            "paragraphs": [balanced_reply],
+        },
+        {
+            "kind": "example",
+            "label": "Açanın 3♣/3♦ cevabı ve devamı",
+            "paragraphs": [minor_reply, spade_invitation],
+        },
+        {
+            "kind": "example",
+            "label": "Açanın 3♥ cevabı",
+            "paragraphs": [paragraphs[3]],
+        },
+        {
+            "kind": "example",
+            "label": "Açanın 3♠ cevabı",
+            "paragraphs": [paragraphs[4]],
+        },
+        {
+            "kind": "text",
+            "label": "2♥/2♠ açışına 3♣/3♦: 6+ kart, 1 tur forcing",
+            "paragraphs": [paragraphs[5]],
+        },
+        {
+            "kind": "example",
+            "label": "Açanın devamı: minör desteği ve dağılım",
+            "paragraphs": [paragraphs[6], minor_details],
+        },
+        {
+            "kind": "example",
+            "label": "2♥/2♠ açışına kontr gelirse",
+            "paragraphs": [doubled_heading, "Herhangi bir konuşma" + doubled_details,
+                           paragraphs[8]],
+        },
+        {
+            "kind": "example",
+            "label": "2♥/2♠ açışına rakip araya girerse",
+            "paragraphs": [paragraphs[9], paragraphs[10]],
+        },
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
@@ -417,7 +482,9 @@ def main():
             lesson["groups"] = lesson_thirteen_layout(paragraphs)
         elif number == 14:
             lesson["groups"] = lesson_fourteen_layout(lesson["groups"])
-        if number in (9, 12, 13, 14):
+        elif number == 16:
+            lesson["groups"] = lesson_sixteen_layout(paragraphs)
+        if number in (9, 12, 13, 14, 16):
             for group in lesson["groups"]:
                 group["paragraphs"] = [
                     line.strip()

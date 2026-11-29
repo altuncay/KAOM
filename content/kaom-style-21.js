@@ -1291,13 +1291,17 @@ globalThis.KAOM_STYLE_21 = {
       "title": "Zayıf 2 majör açışlarımızdan sonra",
       "source": [
         "2M 2NT Soru, kısalık yoksa min elle 3M max elle 3NT. Kısalık varsa 4lü yan renk veya 3 lü önörlü yan renk.",
-        "2♥ 2♠ 1 tur forcing, Bu 2S’e;\n2NT Dengeli el, S 2 li. Bu konuşma üstüne 3S oynamak için.",
-        "3♣, ♦4 lü veya onörlü 3lü. S çoğu zaman tek. Bunun üstüne\n3S davet (S ikili ise kabul edilmeli)",
+        "2♥ 2♠ 1 tur forcing, Bu 2S’e;",
+        "2NT Dengeli el, S 2 li. Bu konuşma üstüne 3S oynamak için.",
+        "3♣, ♦4 lü veya onörlü 3lü. S çoğu zaman tek. Bunun üstüne",
+        "3S davet (S ikili ise kabul edilmeli)",
         "3♥ S tek ,1633 el. Bu 3H e 3S oynamak için.",
         "3♠ 3 lü S.",
         "2♥,♠ açışlarına 3♣,3♦6+ kart ,1 tur forcing",
         "Açanda ♣,♦ 2-3 adet ve maj Ası yok ise 4♣, ♦ ya yükseltir,",
-        "♣,♦ 3 adet ve maj Ası var ise 4maj der, cevapçı oynatabilir veya yükseltir. ♣,♦ tek ise 3maj, ikiliyse ve diğerlerinden biri tek ise 3nt denilebilir.\n2♥ ve 2♠ imize x(kontur) gelirse Herhangi bir konuşma (XX dahil); oynamak için. Rakip konuşursa X ceza. Son yerden XX (sür kontur) SOS 5-4-4 bir elle yapılmalı, zayıf açan 3 lü kartını okur…2♥ p p dbl p p XX…",
+        "♣,♦ 3 adet ve maj Ası var ise 4maj der, cevapçı oynatabilir veya yükseltir. ♣,♦ tek ise 3maj, ikiliyse ve diğerlerinden biri tek ise 3nt denilebilir.",
+        "2♥ ve 2♠ imize x(kontur) gelirse",
+        "Herhangi bir konuşma (XX dahil); oynamak için. Rakip konuşursa X ceza. Son yerden XX (sür kontur) SOS 5-4-4 bir elle yapılmalı, zayıf açan 3 lü kartını okur…2♥ p p dbl p p XX…",
         "Kuvvet varsa pas geçeriz geleni cezalandırırız.",
         "2H ve 2♠ imize rakip araya girerse",
         "X (kontur) ceza , Her hangi bir konuşma; oynamak için."
@@ -1305,24 +1309,75 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "2M–2NT: açıcının elini sorgulama",
           "paragraphs": [
             "2M 2NT Soru, kısalık yoksa min elle 3M max elle 3NT. Kısalık varsa 4lü yan renk veya 3 lü önörlü yan renk."
           ]
         },
         {
-          "kind": "example",
+          "kind": "text",
+          "label": "2♥–2♠: 1 tur forcing",
           "paragraphs": [
-            "2♥ 2♠ 1 tur forcing, Bu 2S’e;",
-            "2NT Dengeli el, S 2 li. Bu konuşma üstüne 3S oynamak için.",
+            "2♥ 2♠ 1 tur forcing, Bu 2S’e;"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Açanın 2NT cevabı",
+          "paragraphs": [
+            "2NT Dengeli el, S 2 li. Bu konuşma üstüne 3S oynamak için."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Açanın 3♣/3♦ cevabı ve devamı",
+          "paragraphs": [
             "3♣, ♦4 lü veya onörlü 3lü. S çoğu zaman tek. Bunun üstüne",
-            "3S davet (S ikili ise kabul edilmeli)",
-            "3♥ S tek ,1633 el. Bu 3H e 3S oynamak için.",
-            "3♠ 3 lü S.",
-            "2♥,♠ açışlarına 3♣,3♦6+ kart ,1 tur forcing",
+            "3S davet (S ikili ise kabul edilmeli)"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Açanın 3♥ cevabı",
+          "paragraphs": [
+            "3♥ S tek ,1633 el. Bu 3H e 3S oynamak için."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Açanın 3♠ cevabı",
+          "paragraphs": [
+            "3♠ 3 lü S."
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "2♥/2♠ açışına 3♣/3♦: 6+ kart, 1 tur forcing",
+          "paragraphs": [
+            "2♥,♠ açışlarına 3♣,3♦6+ kart ,1 tur forcing"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Açanın devamı: minör desteği ve dağılım",
+          "paragraphs": [
             "Açanda ♣,♦ 2-3 adet ve maj Ası yok ise 4♣, ♦ ya yükseltir,",
-            "♣,♦ 3 adet ve maj Ası var ise 4maj der, cevapçı oynatabilir veya yükseltir. ♣,♦ tek ise 3maj, ikiliyse ve diğerlerinden biri tek ise 3nt denilebilir.",
-            "2♥ ve 2♠ imize x(kontur) gelirse Herhangi bir konuşma (XX dahil); oynamak için. Rakip konuşursa X ceza. Son yerden XX (sür kontur) SOS 5-4-4 bir elle yapılmalı, zayıf açan 3 lü kartını okur…2♥ p p dbl p p XX…",
-            "Kuvvet varsa pas geçeriz geleni cezalandırırız.",
+            "♣,♦ 3 adet ve maj Ası var ise 4maj der, cevapçı oynatabilir veya yükseltir. ♣,♦ tek ise 3maj, ikiliyse ve diğerlerinden biri tek ise 3nt denilebilir."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♥/2♠ açışına kontr gelirse",
+          "paragraphs": [
+            "2♥ ve 2♠ imize x(kontur) gelirse",
+            "Herhangi bir konuşma (XX dahil); oynamak için. Rakip konuşursa X ceza. Son yerden XX (sür kontur) SOS 5-4-4 bir elle yapılmalı, zayıf açan 3 lü kartını okur…2♥ p p dbl p p XX…",
+            "Kuvvet varsa pas geçeriz geleni cezalandırırız."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♥/2♠ açışına rakip araya girerse",
+          "paragraphs": [
             "2H ve 2♠ imize rakip araya girerse",
             "X (kontur) ceza , Her hangi bir konuşma; oynamak için."
           ]
