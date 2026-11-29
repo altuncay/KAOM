@@ -80,6 +80,7 @@ test('defense signals show notes before 17 individually hidden answers', () => {
   assert.equal((app.innerHTML.match(/class="card signal-question"/g) || []).length, 17);
   assert.equal((app.innerHTML.match(/class="signal-answer-toggle"/g) || []).length, 17);
   assert.equal((app.innerHTML.match(/class="signal-answer" id="signal-answer-\d+" hidden>/g) || []).length, 17);
+  assert.match(html, /\.signal-answer\{[^}]*color:#14532d/);
   assert.match(app.innerHTML, /Haberleşme Sinyallerimiz/);
   assert.match(app.innerHTML, /Qxx hariç/);
   const signalButton = {
