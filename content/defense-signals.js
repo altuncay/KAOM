@@ -111,7 +111,7 @@ globalThis.DEFENSE_SIGNALS = {
   ],
   discardSignals: {
     title: 'DEFOSLARIMIZ (o/e1st)',
-    intro: 'Tek/Çift Defos, ilk atılan sayı kartıyla hem o rengi isteyip istemediğinizi hem de hangi yan rengi tercih ettiğinizi gösteren basit bir savunma sinyalidir.',
+    intro: 'Tek/Çift Defos, ilk atılan sayı kartıyla hem o rengi isteyip istemediğinizi hem de hangi yan rengi tercih ettiğinizi gösteren basit bir savunma sinyalidir. Sonraki defos kartımız/kartlarımız ile o rengin sayı bilgisini veririz.',
     rules: [
       { title: 'Tek sayı kartı', cards: '9, 7, 5, 3', meaning: 'Atılan rengi ister.' },
       { title: 'Yüksek çift kart', cards: '8, 6, 4', meaning: 'Atılan rengi istemez, yüksek yan rengi gösterir.' },

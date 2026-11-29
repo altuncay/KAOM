@@ -84,6 +84,7 @@ test('defense signals show notes before 17 individually hidden answers', () => {
   assert.ok(discardIndex > app.innerHTML.indexOf('NT kontratında küçük kartla atak'));
   assert.ok(questionsIndex > discardIndex);
   assert.match(app.innerHTML, /ilk atılan sayı kartıyla hem o rengi isteyip istemediğinizi/);
+  assert.match(app.innerHTML, /Sonraki defos kartımız\/kartlarımız ile o rengin sayı bilgisini veririz\./);
   assert.match(app.innerHTML, /Düşük çift kart[\s\S]*?Atılan rengi istemez, düşük yan rengi gösterir\./);
   assert.equal((app.innerHTML.match(/class="card signal-question"/g) || []).length, 17);
   assert.equal((app.innerHTML.match(/class="signal-answer-toggle"/g) || []).length, 17);
