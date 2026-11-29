@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'tr.org.kaom.bricakademi'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'tr.org.kaom.bricakademi'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}
