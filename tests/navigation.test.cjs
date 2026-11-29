@@ -117,14 +117,37 @@ test('KAOM Style 2/1 lessons follow the PDF order and render suit symbols', () =
   assert.match(lessons[20].title, /Rakip araya girince GF ve nF/);
   for (const lesson of lessons) {
     assert.ok(lesson.source.length, lesson.id);
+    assert.ok(lesson.groups.length, lesson.id);
+    assert.deepEqual(
+      Array.from(lesson.groups.flatMap(group => group.paragraphs)),
+      Array.from(lesson.source.flatMap(source => source.split('\n'))),
+      `${lesson.id}: grouped paragraphs preserve the source text`,
+    );
     assert.doesNotMatch(lesson.title + lesson.source.join(''), /[\uF000-\uF8FF]/, lesson.id);
   }
+  const firstHand = lessons[0].groups.find(group => group.paragraphs.includes('1♠ - 1NT'));
+  assert.ok(firstHand.paragraphs.includes('2x – 2♠ ; 5-7 p fitli el ya da 2443 tarz bir el de olabilir'));
+  const secondHand = lessons[0].groups.find(group => group.paragraphs.includes('1♥-3♥'));
+  assert.ok(secondHand.paragraphs.some(text => text.startsWith('3♠-3NT;pik tek')));
+  const firstNotrump = globalThis.KAOM_STYLE_21.lessons[4].groups.find(
+    group => group.paragraphs.includes('1NT-2♣'),
+  );
+  assert.ok(firstNotrump.paragraphs.includes('2♥-2♠; 4lü pik davet'));
+  const nmf = lessons[2].groups.find(group => group.paragraphs.includes('1♦ - 1♠;'));
+  assert.ok(nmf.paragraphs.includes('1N - 2♣ NmF'));
+  assert.ok(lessons[2].source.some(text => text.includes('2NT ye pass geçeceğini')));
   vm.runInContext("lessonTopics('kaom-style-21')", context);
   assert.equal((app.innerHTML.match(/onclick="lessonShow\('kaom-style-21'/g) || []).length, 21);
   vm.runInContext("lessonShow('kaom-style-21','kaom-style21-07')", context);
   assert.match(app.innerHTML.replace(/<[^>]*>/g, ''), /5\+♥-4♠ 11-16/);
   assert.match(app.innerHTML, /class="style21-suit r">♥<\/span>/);
   assert.match(app.innerHTML, /class="style21-suit s">♠<\/span>/);
+  vm.runInContext("lessonShow('kaom-style-21','kaom-style21-01')", context);
+  const firstExample = app.innerHTML.match(/<div class="style21-group example">([\s\S]*?)<\/div>/);
+  assert.ok(firstExample);
+  const firstExampleText = firstExample[1].replace(/<[^>]*>/g, '');
+  assert.match(firstExampleText, /1♠ - 1NT/);
+  assert.match(firstExampleText, /2x – 2♠ ; 5-7 p fitli el ya da 2443 tarz bir el de olabilir/);
 });
 
 test('the requested attribution appears on both main and test menus', () => {

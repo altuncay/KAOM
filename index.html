@@ -67,8 +67,14 @@ footer.club-note{margin:18px 2px 0;text-align:center;color:var(--mu);font-size:1
 .style21-topics .topic:nth-child(even) .style21-number{background:#ffead3;color:#99430b}
 .style21-card{border-top:5px solid #f59b43}
 .style21-card .lab{color:#2b7c3d}
-.style21-source p{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-left:4px solid #87c77a;border-radius:10px;padding:12px;margin:0 0 10px}
-.style21-source p:nth-child(even){border-left-color:#f5a550}
+.style21-group{background:var(--bg);border-left:5px solid #87c77a;border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.style21-group:nth-child(even){border-left-color:#f5a550}
+.style21-group.example{background:linear-gradient(135deg,rgba(134,199,122,.12),rgba(134,199,122,.04))}
+.style21-group.example:nth-child(even){background:linear-gradient(135deg,rgba(245,165,80,.14),rgba(245,165,80,.04))}
+.style21-group p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 6px;line-height:1.6}
+.style21-group p:last-child{margin-bottom:0}
+.style21-group p.style21-auction{font-weight:700;letter-spacing:.015em}
+.style21-group-label{display:block;font-size:10px;letter-spacing:.07em;color:var(--mu);font-weight:800;margin-bottom:4px}
 .style21-suit{font-size:1.2em;font-weight:800;line-height:1}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .beginner-card .lab{color:#a7e8a8}}
 .st{display:flex;gap:8px;justify-content:center;margin-top:12px;font-size:13px}.st span{background:rgba(255,255,255,.2);padding:4px 12px;border-radius:99px}
@@ -183,7 +189,7 @@ const icon=level?symbols[suit]:longSuit?symbols[longSuit]:match;
 return `${level||''}${count?count+'+':''}<span class="style21-suit ${classes[icon]}">${icon}</span>`;
 });
 }
-function style21Blocks(lesson){return lesson.source.map(text=>`<p>${style21Text(text)}</p>`).join('')}
+function style21Blocks(lesson){return lesson.groups.map(group=>`<div class="style21-group ${group.kind}">${group.kind==='example'?'<span class="style21-group-label">KONUŞMA ÖRNEĞİ</span>':''}${group.paragraphs.map(text=>`<p${/^(?:[1-7](?:NT|[CDHS♣♦♥♠]|[MmXx])|PASS|P|DBL|RDBL|XX|X)\s*(?:[-–;:→ ]|$)/i.test(text)?' class="style21-auction"':''}>${style21Text(text)}</p>`).join('')}</div>`).join('')}
 function lessonTopics(groupId){route('topics',[groupId]);cur=null;const group=lessonGroup(groupId);
 const beginner=groupId==='beginner-bidding';
 const style21=groupId==='kaom-style-21';

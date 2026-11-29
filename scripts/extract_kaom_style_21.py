@@ -27,6 +27,122 @@ SECTION_PREFIXES = [
     "Kuvvetli Majör elleri", "Kuvvetli Majör fiti", "Rakip 3x",
     "Rakip 1NT", "Rakip araya",
 ]
+OPENING = re.compile(
+    r"^\s*(?:1(?:NT|[CDHS♣♦♥♠]|[MmXx])|2(?:NT|[CDHS♣♦♥♠]))"
+    r"\s*(?:[-– ]{1,3})\s*(?:[1-7](?:NT|[CDHS♣♦♥♠MmXx])|[PX]|DBL|RDBL)",
+    re.IGNORECASE,
+)
+BID_LINE = re.compile(
+    r"^\s*(?:[1-7](?:NT|N|[CDHS♣♦♥♠]|[CDHS]|[MmXx])|PASS|P|DBL|RDBL|XX|X)"
+    r"\s*(?:[-–;:→ ]|$)",
+    re.IGNORECASE,
+)
+BID_CALL = re.compile(
+    r"(?<![A-Za-z0-9])([1-7])\s*(NT|N|[♣♦♥♠]|[CDHS]|[MmXx])"
+    r"(?=$|[\s;,:→\-–])",
+    re.IGNORECASE,
+)
+EXAMPLE_LABEL = re.compile(r"^\s*(?:Ör(?:nekler?)?[:;.]|Birkaç örnek)", re.IGNORECASE)
+TOPIC_LABEL = re.compile(
+    r"^\s*(?:Mathe Sorgusu|Namyats|Smolen elleri|NOT\s*[:;]|Bazen |"
+    r"Yeni minor |Yeni Minor |Fit yokken |Fitimiz |Rakibin Zayıf NT sine Karşı)",
+    re.IGNORECASE,
+)
+
+
+def is_bid_line(line):
+    if re.match(r"^\s*[1-7][♣♦♥♠]\s*/", line):
+        return False
+    if re.match(r"^\s*PASS\b", line, re.IGNORECASE):
+        return bool(re.match(r"^\s*PASS\s*(?:[-–;:→=]|$)", line, re.IGNORECASE))
+    if re.match(r"^\s*P\b", line, re.IGNORECASE):
+        return bool(re.match(r"^\s*P\s*(?:[-–;:→=]|$)", line, re.IGNORECASE))
+    return bool(BID_LINE.match(line))
+
+
+def join_layout_lines(lines):
+    result = []
+    for line in lines:
+        if result and is_bid_line(line):
+            result.append("\n" + line)
+        elif result:
+            result.append(" " + line)
+        else:
+            result.append(line)
+    return "".join(result)
+
+
+def topic_groups(paragraphs):
+    groups = []
+    current = []
+    kind = None
+    pending_example_label = False
+
+    def flush():
+        nonlocal current, kind
+        if current:
+            groups.append({"kind": kind, "paragraphs": current})
+        current, kind = [], None
+
+    def bid_rank(token):
+        level, suit = BID_CALL.match(token).groups()
+        suit = suit.upper()
+        suit_order = {
+            "C": 0, "♣": 0, "D": 1, "♦": 1, "H": 2, "♥": 2,
+            "S": 3, "♠": 3, "M": 3, "X": 0, "N": 4, "NT": 4,
+        }
+        return (int(level) - 1) * 5 + suit_order[suit]
+
+    def latest_bid_rank(lines):
+        bids = [match.group(0) for line in lines for match in BID_CALL.finditer(line)]
+        return bid_rank(bids[-1]) if bids else None
+
+    for paragraph in paragraphs:
+        for line in paragraph.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if EXAMPLE_LABEL.match(line):
+                flush()
+                current, kind, pending_example_label = [line], "example", True
+            elif TOPIC_LABEL.match(line):
+                flush()
+                current, kind = [line], "text"
+                pending_example_label = False
+            elif OPENING.match(line):
+                opening = BID_CALL.match(line)
+                rank = bid_rank(opening.group(0)) if opening else None
+                if not pending_example_label:
+                    previous_rank = latest_bid_rank(current)
+                    if kind != "example" or previous_rank is None or rank <= previous_rank:
+                        flush()
+                current.append(line) if current else current.extend([line])
+                kind = "example"
+                pending_example_label = False
+            elif kind == "example":
+                current.append(line)
+            elif is_bid_line(line):
+                flush()
+                current, kind = [line], "example"
+            else:
+                pending_example_label = False
+                if kind != "text":
+                    flush()
+                    kind = "text"
+                current.append(line)
+    flush()
+    return groups
+
+
+def join_page_continuations(paragraphs):
+    joined = []
+    for paragraph in paragraphs:
+        if (joined and paragraph and paragraph[0].islower()
+                and not joined[-1].rstrip().endswith((".", "!", "?", "…"))):
+            joined[-1] += " " + paragraph
+        else:
+            joined.append(paragraph)
+    return joined
 
 
 def main():
@@ -62,7 +178,7 @@ def main():
             line = raw.strip()
             if not line or re.fullmatch(r"\d{1,2}", line):
                 if current:
-                    paragraphs.append("\n".join(current))
+                    paragraphs.append(join_layout_lines(current))
                     current = []
                 continue
             line = re.sub(r"[ \t]{4,}", "  ·  ", line)
@@ -70,13 +186,15 @@ def main():
             if line:
                 current.append(line)
         if current:
-            paragraphs.append("\n".join(current))
+            paragraphs.append(join_layout_lines(current))
+        paragraphs = join_page_continuations(paragraphs)
         if not paragraphs:
             raise ValueError(f"Topic {number} has no content")
         lessons.append({
             "id": f"kaom-style21-{number:02d}",
             "title": title,
             "source": paragraphs,
+            "groups": topic_groups(paragraphs),
         })
 
     data = {
