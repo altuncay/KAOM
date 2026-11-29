@@ -5,6 +5,7 @@ const vm = require('node:vm');
 require('../content/bridge-lessons.js');
 require('../content/basic-bidding.js');
 require('../content/kaom-style-21.js');
+require('../content/defense-signals.js');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
@@ -25,18 +26,20 @@ function application(initialState = {}) {
   const context = vm.createContext({
     document: { getElementById: () => app }, localStorage: storage, navigator: {},
     BRIDGE_LESSONS: globalThis.BRIDGE_LESSONS, BIDDING_LESSONS: globalThis.BIDDING_LESSONS,
-    KAOM_STYLE_21: globalThis.KAOM_STYLE_21, history,
+    KAOM_STYLE_21: globalThis.KAOM_STYLE_21, DEFENSE_SIGNALS: globalThis.DEFENSE_SIGNALS, history,
     scrollTo() {}, addEventListener(name, fn) { events[name] = fn; }, setTimeout() {},
   });
   vm.runInContext(script, context);
   return { context, app, storage, history };
 }
 
-test('home presents the three academy areas and keeps tests accessible', () => {
+test('home presents the academy areas and keeps tests accessible', () => {
   const { context, app } = application({ '1-a': 1 });
   assert.match(app.innerHTML, /KAOM BRİÇ AKADEMİ/);
   assert.ok(app.innerHTML.indexOf('Temel Seviye Deklare') < app.innerHTML.indexOf('Defans Testleri'));
   assert.ok(app.innerHTML.indexOf('KAOM Style 2/1') < app.innerHTML.indexOf('Defans Testleri'));
+  assert.ok(app.innerHTML.indexOf('KAOM Style 2/1') < app.innerHTML.indexOf('Haberleşme Sinyallerimiz'));
+  assert.ok(app.innerHTML.indexOf('Haberleşme Sinyallerimiz') < app.innerHTML.indexOf('Defans Testleri'));
   assert.ok(app.innerHTML.indexOf('Temel Seviye Deklare') < app.innerHTML.indexOf('KAOM Style 2/1'));
   assert.match(app.innerHTML, /Defans Testleri/);
   assert.match(app.innerHTML, /Defans · İleri Düzey/);
@@ -67,6 +70,38 @@ test('browser back and forward navigate between menus without duplicate entries'
   vm.runInContext('backToMenu()', context);
   history.back();
   assert.match(app.innerHTML, /KAOM BRİÇ AKADEMİ/);
+});
+
+test('defense signals show notes before 17 individually hidden answers', () => {
+  const { context, app, history } = application();
+  vm.runInContext('signalConventions()', context);
+  const questionsIndex = app.innerHTML.indexOf('SORU-CEVAP');
+  assert.ok(questionsIndex > app.innerHTML.indexOf('NT kontratında küçük kartla atak'));
+  assert.equal((app.innerHTML.match(/class="card signal-question"/g) || []).length, 17);
+  assert.equal((app.innerHTML.match(/class="signal-answer-toggle"/g) || []).length, 17);
+  assert.equal((app.innerHTML.match(/class="signal-answer" id="signal-answer-\d+" hidden>/g) || []).length, 17);
+  assert.match(app.innerHTML, /Haberleşme Sinyallerimiz/);
+  assert.match(app.innerHTML, /Qxx hariç/);
+  const signalButton = {
+    nextElementSibling: { hidden: true },
+    expanded: 'false',
+    getAttribute() { return this.expanded; },
+    setAttribute(_name, value) { this.expanded = value; },
+    textContent: '👀 Cevabı göster',
+  };
+  context.signalButton = signalButton;
+  vm.runInContext('signalReveal(signalButton)', context);
+  assert.equal(signalButton.nextElementSibling.hidden, false);
+  assert.equal(signalButton.expanded, 'true');
+  assert.equal(signalButton.textContent, '🙈 Cevabı gizle');
+  vm.runInContext('signalReveal(signalButton)', context);
+  assert.equal(signalButton.nextElementSibling.hidden, true);
+  assert.equal(signalButton.expanded, 'false');
+  assert.equal(signalButton.textContent, '👀 Cevabı göster');
+  history.back();
+  assert.match(app.innerHTML, /KAOM BRİÇ AKADEMİ/);
+  history.forward();
+  assert.match(app.innerHTML, /SORU-CEVAP/);
 });
 
 test('all beginner bidding slides are available in presentation order', () => {
