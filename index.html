@@ -57,10 +57,7 @@ footer.club-note{margin:18px 2px 0;text-align:center;color:var(--mu);font-size:1
 .beginner-source p:has(img){background:transparent;border:0;padding:0}
 .beginner-zoom{display:inline-block;margin:0 0 12px;color:var(--tx);font-weight:700}
 .style21-banner{background:linear-gradient(125deg,#d9f3d4,#fff0d9);color:#244b30;border:1px solid #b8dcae;border-radius:20px;padding:18px;margin:0 0 16px}
-.style21-banner strong{display:block;font-size:18px}.style21-banner p{margin:4px 0 0;font-size:14px}
-.style21-suits{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.style21-suits span{background:#fff;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700;color:#244b30}
-.style21-suits b{font-size:1.35em;line-height:1}
+.style21-banner strong{display:block;font-size:18px}
 .style21-topics .topic{border-left:5px solid #76bd71}
 .style21-topics .topic:nth-child(even){border-left-color:#f59b43}
 .style21-number{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:#e1f4dd;color:#256a35;font-weight:800}
@@ -196,7 +193,7 @@ const style21=groupId==='kaom-style-21';
 const title=style21?'KAOM Style 2/1':groupId==='beginner-bidding'?'Temel Seviye Deklare':groupId==='defense'?'Defans · İleri Düzey':'Yer Oyunu · İleri Düzey';
 app.innerHTML=`<button class="section-back" onclick="backToMenu()">← Ana Sayfa</button><header><div class="brand"><img src="kaom_logo.jpeg" alt="KAOM logosu"><div class="brand-copy"><h1>${title}</h1><p>Konu seçerek çalışmaya başla</p></div></div></header>
 ${beginner?`<div class="beginner-banner"><strong>Birlikte adım adım öğrenelim</strong><p>Konuları sırayla inceleyebilir, istediğin zaman tekrar dönebilirsin.</p><div class="beginner-suits"><span><b class="s">♠</b> Pik</span><span><b class="r">♥</b> Kör</span><span><b class="d">♦</b> Karo</span><span><b class="c">♣</b> Trefl</span></div></div>`:''}
-${style21?`<div class="style21-banner"><strong>KAOM Özel Anlaşmalar</strong><p>Mayıs 2026 notlarındaki konu sırasını izleyin.</p><div class="style21-suits"><span><b class="s">♠</b> Pik</span><span><b class="r">♥</b> Kör</span><span><b class="d">♦</b> Karo</span><span><b class="c">♣</b> Trefl</span></div></div>`:''}
+${style21?`<div class="style21-banner"><strong>KAOM Özel Anlaşmalar</strong></div>`:''}
 <div class="topics${beginner?' beginner-topics':''}${style21?' style21-topics':''}">${group.lessons.map((lesson,i)=>`<button class="topic${lesson.parentId?' child':''}" onclick="lessonShow('${groupId}','${lesson.id}')">${beginner||style21?`<span class="${beginner?'beginner-number':'style21-number'}">${i+1}</span>`:''}<span class="topic-name">${lesson.sourceLabel?escapeHtml(lesson.sourceLabel)+' ':''}${beginner?beginnerText(lesson.title):style21?style21Text(lesson.title):escapeHtml(lesson.title)}</span><span class="topic-state">${beginner||style21?'›':lesson.exercise?(st[lessonKey(lesson)]===1?'✅ Bildim':st[lessonKey(lesson)]===0?'😅 Tekrar et':'Alıştırma')+' ›':'Konu anlatımı ›'}</span></button>`).join('')}</div>`;scrollTo(0,0)}
 function lessonShow(groupId,lessonId){route('lesson',[groupId,lessonId]);cur=null;const group=lessonGroup(groupId),lesson=group.lessons.find(item=>item.id===lessonId),exercise=lesson.exercise;
 const beginner=groupId==='beginner-bidding';

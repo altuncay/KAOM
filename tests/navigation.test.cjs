@@ -185,6 +185,8 @@ test('KAOM Style 2/1 lessons follow the PDF order and render suit symbols', () =
   assert.ok(lessons[2].source.some(text => text.includes('2NT ye pass geçeceğini')));
   vm.runInContext("lessonTopics('kaom-style-21')", context);
   assert.equal((app.innerHTML.match(/onclick="lessonShow\('kaom-style-21'/g) || []).length, 21);
+  assert.match(app.innerHTML, /KAOM Özel Anlaşmalar/);
+  assert.doesNotMatch(app.innerHTML, /Mayıs 2026 notlarındaki konu sırasını izleyin|style21-suits/);
   vm.runInContext("lessonShow('kaom-style-21','kaom-style21-07')", context);
   assert.match(app.innerHTML.replace(/<[^>]*>/g, ''), /5\+♥-4♠ 11-16/);
   assert.match(app.innerHTML, /class="style21-suit r">♥<\/span>/);
