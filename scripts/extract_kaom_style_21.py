@@ -195,6 +195,168 @@ def lesson_nine_layout(paragraphs):
     return groups
 
 
+def lesson_twelve_layout(paragraphs):
+    opening, balanced = paragraphs[0].split("2NT 11-12 puan dengeli,", 1)
+    opening = opening.replace(" 2♥,S 0- 5 puan 6lı", "\n2♥, ♠ 0-5 puan, 6 kart")
+    balanced = "2NT — 11-12 puan dengeli. " + balanced.strip()
+    singleton = paragraphs[2]
+    strong_intro = paragraphs[3]
+    hands = paragraphs[4:8]
+    continuation = paragraphs[8].replace("}", "").strip()
+    inviter = paragraphs[9:14]
+    reverse_flannery, reverse_continuation = paragraphs[14].split(
+        "2NT 11-12 puan dengeli,", 1,
+    )
+    reverse_continuation = "2NT — 11-12 puan dengeli, " + reverse_continuation
+    diamond_fit = paragraphs[15]
+    strong_responses = paragraphs[16:19]
+
+    return [
+        {
+            "kind": "example",
+            "label": "1♣ açışına sıçramalı cevaplar",
+            "paragraphs": [part.strip() for part in opening.splitlines() if part.strip()],
+        },
+        {
+            "kind": "text",
+            "label": "2NT sıçraması: dengeli davet (11–12 puan)",
+            "paragraphs": [balanced.strip()],
+        },
+        {
+            "kind": "example",
+            "label": "1♦–2NT: zayıf elle minör oynamak",
+            "paragraphs": [paragraphs[1].removeprefix("→").strip()],
+        },
+        {
+            "kind": "text",
+            "label": "Tek renkli güçlü eller",
+            "paragraphs": [singleton.strip(), strong_intro.strip()],
+        },
+        {
+            "kind": "example",
+            "label": "Güçlü el örnekleri",
+            "paragraphs": [hand.strip() for hand in hands],
+        },
+        {
+            "kind": "example",
+            "label": "1♣–2NT devam konuşmaları",
+            "paragraphs": [continuation, *[item.strip() for item in inviter]],
+        },
+        {
+            "kind": "example",
+            "label": "1♦–2♥: Reverse Flannery",
+            "paragraphs": [part.strip() for part in reverse_flannery.splitlines() if part.strip()],
+        },
+        {
+            "kind": "text",
+            "label": "1♦–2♥ sonrası dengeli 2NT cevabı",
+            "paragraphs": [reverse_continuation.strip()],
+        },
+        {
+            "kind": "example",
+            "label": "Karo fitli dengesiz davet",
+            "paragraphs": [diamond_fit.strip()],
+        },
+        {
+            "kind": "example",
+            "label": "Kuvvetli devam konuşmaları",
+            "paragraphs": [item.strip() for item in strong_responses],
+        },
+    ]
+
+
+def lesson_thirteen_layout(paragraphs):
+    return [
+        {
+            "kind": "example",
+            "label": "İlk yerden 2♣: majörler (Multi Landy)",
+            "paragraphs": [
+                paragraphs[0].replace("1NT ya 2♣", "1NT’ye 2♣", 1).strip(),
+                paragraphs[1].strip(),
+            ],
+        },
+        {
+            "kind": "example",
+            "label": "İlk yerden kontr: 5+ minör ve 4 majör",
+            "paragraphs": [paragraphs[2].strip(), *[item.strip() for item in paragraphs[3:6]]],
+        },
+        {
+            "kind": "example",
+            "label": "İlk yerden 2♦: en az 6 kartlı bir majör",
+            "paragraphs": [paragraphs[6].strip(), paragraphs[7].strip(), *[
+                item.strip() for item in paragraphs[8].splitlines()
+                if item.strip() and not item.strip().startswith("1NT ye direk 2NT")
+            ]],
+        },
+        {
+            "kind": "example",
+            "label": "İlk yerden 2NT: minörler",
+            "paragraphs": [
+                line.strip() for line in paragraphs[9].splitlines()
+                if line.strip().startswith("1NT ye direk 2NT")
+            ],
+        },
+        {
+            "kind": "text",
+            "label": "Son yerden dengeleme",
+            "paragraphs": [paragraphs[10].strip()],
+        },
+        {
+            "kind": "text",
+            "label": "Dengeleme kontruna cevaplar",
+            "paragraphs": [paragraphs[11].strip()],
+        },
+        {
+            "kind": "text",
+            "label": "Rakibin zayıf NT açışına karşı",
+            "paragraphs": [paragraphs[12].replace(
+                "İlk Yerden : DBL dışında tüm araya girişlerimiz aynı",
+                "İlk yerden: kontr dışındaki tüm müdahalelerimiz aynı",
+            ).strip()],
+        },
+        {
+            "kind": "example",
+            "label": "Zayıf NT'ye ilk ve son yerden müdahale",
+            "paragraphs": [
+                "İlk yerden: " + paragraphs[13].split("Son Yerden : ", 1)[0].strip(),
+                "Son yerden: " + paragraphs[13].split("Son Yerden : ", 1)[1].strip(),
+            ],
+        },
+    ]
+
+
+def lesson_fourteen_layout(groups):
+    final_group = groups[-1]
+    intro_index = next(
+        index for index, paragraph in enumerate(final_group["paragraphs"])
+        if paragraph.startswith("1nt mize ceza dbl")
+    )
+    before_options = final_group["paragraphs"][:intro_index]
+    option_text = "\n".join(final_group["paragraphs"][intro_index:])
+    intro, *options = re.split(r"(?<!\w)([abc])\)", option_text)
+    if len(options) != 6:
+        raise ValueError("Expected three labeled follow-up options in topic 14")
+
+    rebuilt = [
+        {
+            "kind": "example",
+            "paragraphs": before_options,
+        },
+        {
+            "kind": "text",
+            "label": "1NT’ye ceza kontrundan sonra (Stayman ve transferler devam eder)",
+            "paragraphs": [intro.strip()],
+        },
+    ]
+    for label, content in zip(options[::2], options[1::2]):
+        rebuilt.append({
+            "kind": "example",
+            "label": f"{label}) Seçeneği",
+            "paragraphs": [line.strip() for line in content.splitlines() if line.strip()],
+        })
+    return [*groups[:-1], *rebuilt]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
@@ -249,6 +411,20 @@ def main():
         if number == 9:
             lesson["title"] += " konuşmalar"
             lesson["groups"] = lesson_nine_layout(paragraphs)
+        elif number == 12:
+            lesson["groups"] = lesson_twelve_layout(paragraphs)
+        elif number == 13:
+            lesson["groups"] = lesson_thirteen_layout(paragraphs)
+        elif number == 14:
+            lesson["groups"] = lesson_fourteen_layout(lesson["groups"])
+        if number in (9, 12, 13, 14):
+            for group in lesson["groups"]:
+                group["paragraphs"] = [
+                    line.strip()
+                    for paragraph in group["paragraphs"]
+                    for line in paragraph.splitlines()
+                    if line.strip()
+                ]
             lesson["source"] = [
                 text for group in lesson["groups"] for text in group["paragraphs"]
             ]

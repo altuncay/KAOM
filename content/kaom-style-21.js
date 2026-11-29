@@ -892,35 +892,66 @@ globalThis.KAOM_STYLE_21 = {
       "id": "kaom-style21-12",
       "title": "1 seviyede minör açışlarımıza cevapçının sıçramalı cevapları",
       "source": [
-        "1♣ 2♦ Trefl fitli dengesiz davet eli (mesela 1345 el 11 puan) 2♥,S 0- 5 puan 6lı\n2NT 11-12 puan dengeli, açan daveti kabul etmiyorsa PAS veya 3 açtığı minör oynamak için der. Daveti kabul ediyorsa dengeli elle 3nt der veya 3x ler kısalıktır, uygun zon veya şlem için bilgi verir. 1C (2NT) 4H ise en az 6C 5H gibi...",
-        "→1♦ 2NT davetinden sonra hem 3♦hem de 3 trefl oynamak icin zayif ellerdir ...",
+        "1♣ 2♦ Trefl fitli dengesiz davet eli (mesela 1345 el 11 puan)",
+        "2♥, ♠ 0-5 puan, 6 kart",
+        "2NT — 11-12 puan dengeli. açan daveti kabul etmiyorsa PAS veya 3 açtığı minör oynamak için der. Daveti kabul ediyorsa dengeli elle 3nt der veya 3x ler kısalıktır, uygun zon veya şlem için bilgi verir. 1C (2NT) 4H ise en az 6C 5H gibi...",
+        "1♦ 2NT davetinden sonra hem 3♦hem de 3 trefl oynamak icin zayif ellerdir ...",
         "Bizde bir major singletonu varsa rakipte toplam 9 -10 kart major var, 2NT ye batarken 3 minor yapabiliriz belki hatta 5 minor...",
         "Kuvvetli ellerle 3 kör veya 3 pik diyerek singleton ve dengesiz el gosteririz..Bu şekilde oynayacağımız zon kontratının 3NT mi 5 minör mü olacağını veya 6 minor olayını değerlendirebiliriz. Birkaç örnek el;",
         "Axxx - x- QJxx- KJxx ile 3C",
         "X-KQxx-Qxxxx-Axx ile 3♦",
         "X-AQxx- KQxxx-Qxx veya daha fazlası ile 3S...",
         "AQxx- x - ARxxx- Axx veya daha fazlası ile 3H…",
-        "1♣ 2NT davetinden sonra da 3C oynamaya olup, 3 majörlerin yanısıra 3♦ ile de yine singleton göstererek hangi zonun oynanacağına karar veririz.}",
+        "1♣ 2NT davetinden sonra da 3C oynamaya olup, 3 majörlerin yanısıra 3♦ ile de yine singleton göstererek hangi zonun oynanacağına karar veririz.",
         "3♦,♥,♠ nf 3NT ye davet, 3 büyüğün 2 si var, başka renkte A veya K yok, şigan yok,",
         "3NT 13-16p, oynamak için",
         "4♣ RKC",
         "4♥, ♠ Oynamak için.",
         "4NT 3343,3334 Quantitative.18-19p",
-        "1♦ 2♥ → 4♥ ve 5♥, 6-9 puan, P/C (Reverse Flannery detayı var) 2S 0-5 puan 6lı\n2NT 11-12 puan dengeli, açan daveti kabul etmiyorsa 2nt veya 3 açtığı minör oynamak için der. Daveti kabul ediyorsa dengeli elle 3nt der veya 3x ler kısadır (1D\n2NT 3C kısa demek değil, en az 5-5) ve uygun zon veya şlem için bilgi verir. 1D (2NT) 4H 🡪 en az 6D 5H gibi...",
+        "1♦ 2♥ → 4♥ ve 5♥, 6-9 puan, P/C (Reverse Flannery detayı var) 2S 0-5 puan 6lı",
+        "2NT — 11-12 puan dengeli,  açan daveti kabul etmiyorsa 2nt veya 3 açtığı minör oynamak için der. Daveti kabul ediyorsa dengeli elle 3nt der veya 3x ler kısadır (1D",
+        "2NT 3C kısa demek değil, en az 5-5) ve uygun zon veya şlem için bilgi verir. 1D (2NT) 4H 🡪 en az 6D 5H gibi...",
         "3♣ Karo fitli dengesiz davet eli (mesela 1354 el 11 puan)",
-        "3♥, ♠ 3X açacak el, 3 büyüğün 2 si var,başka renkte A veya K yok, şigan yok, 3NT 13-16p, oynamak için\n4D RKC",
+        "3♥, ♠ 3X açacak el, 3 büyüğün 2 si var,başka renkte A veya K yok, şigan yok, 3NT 13-16p, oynamak için",
+        "4D RKC",
         "4♥, ♠ Oynamak için.",
         "4NT 3334 el, Quantitative.18-19p"
       ],
       "groups": [
         {
           "kind": "example",
+          "label": "1♣ açışına sıçramalı cevaplar",
           "paragraphs": [
-            "1♣ 2♦ Trefl fitli dengesiz davet eli (mesela 1345 el 11 puan) 2♥,S 0- 5 puan 6lı",
-            "2NT 11-12 puan dengeli, açan daveti kabul etmiyorsa PAS veya 3 açtığı minör oynamak için der. Daveti kabul ediyorsa dengeli elle 3nt der veya 3x ler kısalıktır, uygun zon veya şlem için bilgi verir. 1C (2NT) 4H ise en az 6C 5H gibi...",
-            "→1♦ 2NT davetinden sonra hem 3♦hem de 3 trefl oynamak icin zayif ellerdir ...",
+            "1♣ 2♦ Trefl fitli dengesiz davet eli (mesela 1345 el 11 puan)",
+            "2♥, ♠ 0-5 puan, 6 kart"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "2NT sıçraması: dengeli davet (11–12 puan)",
+          "paragraphs": [
+            "2NT — 11-12 puan dengeli. açan daveti kabul etmiyorsa PAS veya 3 açtığı minör oynamak için der. Daveti kabul ediyorsa dengeli elle 3nt der veya 3x ler kısalıktır, uygun zon veya şlem için bilgi verir. 1C (2NT) 4H ise en az 6C 5H gibi..."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "1♦–2NT: zayıf elle minör oynamak",
+          "paragraphs": [
+            "1♦ 2NT davetinden sonra hem 3♦hem de 3 trefl oynamak icin zayif ellerdir ..."
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Tek renkli güçlü eller",
+          "paragraphs": [
             "Bizde bir major singletonu varsa rakipte toplam 9 -10 kart major var, 2NT ye batarken 3 minor yapabiliriz belki hatta 5 minor...",
-            "Kuvvetli ellerle 3 kör veya 3 pik diyerek singleton ve dengesiz el gosteririz..Bu şekilde oynayacağımız zon kontratının 3NT mi 5 minör mü olacağını veya 6 minor olayını değerlendirebiliriz. Birkaç örnek el;",
+            "Kuvvetli ellerle 3 kör veya 3 pik diyerek singleton ve dengesiz el gosteririz..Bu şekilde oynayacağımız zon kontratının 3NT mi 5 minör mü olacağını veya 6 minor olayını değerlendirebiliriz. Birkaç örnek el;"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Güçlü el örnekleri",
+          "paragraphs": [
             "Axxx - x- QJxx- KJxx ile 3C",
             "X-KQxx-Qxxxx-Axx ile 3♦",
             "X-AQxx- KQxxx-Qxx veya daha fazlası ile 3S...",
@@ -929,8 +960,9 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♣–2NT devam konuşmaları",
           "paragraphs": [
-            "1♣ 2NT davetinden sonra da 3C oynamaya olup, 3 majörlerin yanısıra 3♦ ile de yine singleton göstererek hangi zonun oynanacağına karar veririz.}",
+            "1♣ 2NT davetinden sonra da 3C oynamaya olup, 3 majörlerin yanısıra 3♦ ile de yine singleton göstererek hangi zonun oynanacağına karar veririz.",
             "3♦,♥,♠ nf 3NT ye davet, 3 büyüğün 2 si var, başka renkte A veya K yok, şigan yok,",
             "3NT 13-16p, oynamak için",
             "4♣ RKC",
@@ -940,11 +972,30 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♦–2♥: Reverse Flannery",
           "paragraphs": [
-            "1♦ 2♥ → 4♥ ve 5♥, 6-9 puan, P/C (Reverse Flannery detayı var) 2S 0-5 puan 6lı",
-            "2NT 11-12 puan dengeli, açan daveti kabul etmiyorsa 2nt veya 3 açtığı minör oynamak için der. Daveti kabul ediyorsa dengeli elle 3nt der veya 3x ler kısadır (1D",
-            "2NT 3C kısa demek değil, en az 5-5) ve uygun zon veya şlem için bilgi verir. 1D (2NT) 4H 🡪 en az 6D 5H gibi...",
-            "3♣ Karo fitli dengesiz davet eli (mesela 1354 el 11 puan)",
+            "1♦ 2♥ → 4♥ ve 5♥, 6-9 puan, P/C (Reverse Flannery detayı var) 2S 0-5 puan 6lı"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "1♦–2♥ sonrası dengeli 2NT cevabı",
+          "paragraphs": [
+            "2NT — 11-12 puan dengeli,  açan daveti kabul etmiyorsa 2nt veya 3 açtığı minör oynamak için der. Daveti kabul ediyorsa dengeli elle 3nt der veya 3x ler kısadır (1D",
+            "2NT 3C kısa demek değil, en az 5-5) ve uygun zon veya şlem için bilgi verir. 1D (2NT) 4H 🡪 en az 6D 5H gibi..."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Karo fitli dengesiz davet",
+          "paragraphs": [
+            "3♣ Karo fitli dengesiz davet eli (mesela 1354 el 11 puan)"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Kuvvetli devam konuşmaları",
+          "paragraphs": [
             "3♥, ♠ 3X açacak el, 3 büyüğün 2 si var,başka renkte A veya K yok, şigan yok, 3NT 13-16p, oynamak için",
             "4D RKC",
             "4♥, ♠ Oynamak için.",
@@ -957,7 +1008,7 @@ globalThis.KAOM_STYLE_21 = {
       "id": "kaom-style21-13",
       "title": "Rakibin NT sine Multi LANDY ile giriyoruz",
       "source": [
-        "1NT ya 2♣ majörler",
+        "1NT’ye 2♣ majörler",
         "2♦ cevabı majörler bende eşit veya kör 3 pik 2 olabilir.",
         "1NT ye DBL 5+m, 4M",
         "2♣→ minörden p/c",
@@ -966,44 +1017,77 @@ globalThis.KAOM_STYLE_21 = {
         "1NT ye 2♦ uzun herhangi bir majör (en az 6 lı)",
         "2,3,4♥ →P/C",
         "2♦ ya X ile müdahale edilirse;",
-        "Pass →Karolar to play\nXX → P/C\n2M →to play\n1NT ye direk 2NT minörler (veya 2 renkli çok güzel el)",
+        "1NT ye direk 2NT minörler (veya 2 renkli çok güzel el)",
         "1NT ye pass pass tan sonra son yerden 2X balancing (dengeleme). Zon durumuna göre girilebilir. Elde pik kısayken kötü elle bu overcall tercih edilmemeli(Rakip uyandırıp 2S oynayabilir)",
-        "Son yerden normal NT ya 7-9 ile, zayıf Nt ye (<15 ler) 10-12 ile dengeleme\ndbl (majorler en az 3 er adet olmalı). Dengeleme dbl ı tutulmazsa 2x cevaba 1 üst rengi konuşmak; okunan renk veya üzerindeki renklerden birinin seçilmesini ister. Bu bize son yerden 8-9 puanlı ellerde ♣ ya da ♦ kısa iken renkle girmek yerine dblla başlama esnekliği sağlayacak.",
-        "Rakibin Zayıf NT sine Karşı İlk Yerden : DBL dışında tüm araya girişlerimiz aynı",
-        "DBL:15-17 dengeli, ortağı NT açılmış gibi devam eder Son Yerden : 10-12 ile dengeleme dbl (majorler en az 3 er adet olmalı)."
+        "Son yerden normal NT ya 7-9 ile, zayıf Nt ye (<15 ler) 10-12 ile dengeleme",
+        "dbl (majorler en az 3 er adet olmalı). Dengeleme dbl ı tutulmazsa 2x cevaba 1 üst rengi konuşmak; okunan renk veya üzerindeki renklerden birinin seçilmesini ister. Bu bize son yerden 8-9 puanlı ellerde ♣ ya da ♦ kısa iken renkle girmek yerine dblla başlama esnekliği sağlayacak.",
+        "Rakibin Zayıf NT sine Karşı İlk yerden: kontr dışındaki tüm müdahalelerimiz aynı",
+        "İlk yerden: DBL:15-17 dengeli, ortağı NT açılmış gibi devam eder",
+        "Son yerden: 10-12 ile dengeleme dbl (majorler en az 3 er adet olmalı)."
       ],
       "groups": [
         {
           "kind": "example",
+          "label": "İlk yerden 2♣: majörler (Multi Landy)",
           "paragraphs": [
-            "1NT ya 2♣ majörler",
-            "2♦ cevabı majörler bende eşit veya kör 3 pik 2 olabilir.",
+            "1NT’ye 2♣ majörler",
+            "2♦ cevabı majörler bende eşit veya kör 3 pik 2 olabilir."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "İlk yerden kontr: 5+ minör ve 4 majör",
+          "paragraphs": [
             "1NT ye DBL 5+m, 4M",
             "2♣→ minörden p/c",
             "2♦ → majöre düzelt",
-            "2♥,2♠ → Naturel, kendi rengim",
+            "2♥,2♠ → Naturel, kendi rengim"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "İlk yerden 2♦: en az 6 kartlı bir majör",
+          "paragraphs": [
             "1NT ye 2♦ uzun herhangi bir majör (en az 6 lı)",
             "2,3,4♥ →P/C",
-            "2♦ ya X ile müdahale edilirse;",
-            "Pass →Karolar to play",
-            "XX → P/C",
-            "2M →to play",
-            "1NT ye direk 2NT minörler (veya 2 renkli çok güzel el)",
-            "1NT ye pass pass tan sonra son yerden 2X balancing (dengeleme). Zon durumuna göre girilebilir. Elde pik kısayken kötü elle bu overcall tercih edilmemeli(Rakip uyandırıp 2S oynayabilir)",
+            "2♦ ya X ile müdahale edilirse;"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "İlk yerden 2NT: minörler",
+          "paragraphs": [
+            "1NT ye direk 2NT minörler (veya 2 renkli çok güzel el)"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Son yerden dengeleme",
+          "paragraphs": [
+            "1NT ye pass pass tan sonra son yerden 2X balancing (dengeleme). Zon durumuna göre girilebilir. Elde pik kısayken kötü elle bu overcall tercih edilmemeli(Rakip uyandırıp 2S oynayabilir)"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Dengeleme kontruna cevaplar",
+          "paragraphs": [
             "Son yerden normal NT ya 7-9 ile, zayıf Nt ye (<15 ler) 10-12 ile dengeleme",
             "dbl (majorler en az 3 er adet olmalı). Dengeleme dbl ı tutulmazsa 2x cevaba 1 üst rengi konuşmak; okunan renk veya üzerindeki renklerden birinin seçilmesini ister. Bu bize son yerden 8-9 puanlı ellerde ♣ ya da ♦ kısa iken renkle girmek yerine dblla başlama esnekliği sağlayacak."
           ]
         },
         {
           "kind": "text",
+          "label": "Rakibin zayıf NT açışına karşı",
           "paragraphs": [
-            "Rakibin Zayıf NT sine Karşı İlk Yerden : DBL dışında tüm araya girişlerimiz aynı"
+            "Rakibin Zayıf NT sine Karşı İlk yerden: kontr dışındaki tüm müdahalelerimiz aynı"
           ]
         },
         {
           "kind": "example",
+          "label": "Zayıf NT'ye ilk ve son yerden müdahale",
           "paragraphs": [
-            "DBL:15-17 dengeli, ortağı NT açılmış gibi devam eder Son Yerden : 10-12 ile dengeleme dbl (majorler en az 3 er adet olmalı)."
+            "İlk yerden: DBL:15-17 dengeli, ortağı NT açılmış gibi devam eder",
+            "Son yerden: 10-12 ile dengeleme dbl (majorler en az 3 er adet olmalı)."
           ]
         }
       ]
@@ -1012,17 +1096,39 @@ globalThis.KAOM_STYLE_21 = {
       "id": "kaom-style21-14",
       "title": "Sanzatularımıza müdahalelerden sonra",
       "source": [
-        "1NT – PASS – 2x –DBL Pass Olumsuz cevap. 4 lü maj sorusu ise 4 lü yok. Xfer ise 3 lü değil 2 li.\nRDBL → Olumsuz cevap. Pass dan farkı bu renk en az 4lü ve 2 stoperli.\n1NT – PASS – 2x –DBL\nPASS – PASS – RDBL →2X Xfer ise Kabul et...4 lü maj sorusu ise ♣ 4lü stoperli\n2NT→ Davet eli stoper yok.\n3x→ Kuvvet var stoper yok.\n3NT→ Zon kuvveti var.Yarım stoperli.(Qxx, Kx, Jxxx)\n1NT – PASS – 2x –2y 2Maj→ Olumlu cevap var ise öncelikli... 4lü sorusu ise cevap verilir.\nPASS→ Olumlu cevap büyük ihtimal yok. Olumlu ise min el. Rakibin rengi belirsiz.\nDBL→Olumlu cevap büyük ihtimal yok. Rakibin rengi 4 lü. Tek stoperli.",
+        "1NT – PASS – 2x –DBL Pass Olumsuz cevap. 4 lü maj sorusu ise 4 lü yok. Xfer ise 3 lü değil 2 li.",
+        "RDBL → Olumsuz cevap. Pass dan farkı bu renk en az 4lü ve 2 stoperli.",
+        "1NT – PASS – 2x –DBL",
+        "PASS – PASS – RDBL →2X Xfer ise Kabul et...4 lü maj sorusu ise ♣ 4lü stoperli",
+        "2NT→ Davet eli stoper yok.",
+        "3x→ Kuvvet var stoper yok.",
+        "3NT→ Zon kuvveti var.Yarım stoperli.(Qxx, Kx, Jxxx)",
+        "1NT – PASS – 2x –2y 2Maj→ Olumlu cevap var ise öncelikli... 4lü sorusu ise cevap verilir.",
+        "PASS→ Olumlu cevap büyük ihtimal yok. Olumlu ise min el. Rakibin rengi belirsiz.",
+        "DBL→Olumlu cevap büyük ihtimal yok. Rakibin rengi 4 lü. Tek stoperli.",
         "1NT – 2x– DBL → Neg, stayman yerine .. Bu andan itibaren tüm dbllar ceza...",
-        "1NT – PASS – PASS –2x\nDBL→ Max el, Neg ama defansif el aynı zamanda.",
-        "1NT – PASS – PASS –2x\nPASS – PASS –DBL → Negative",
-        "1NT – 2x – PASS –PASS\nDBL→ Negative",
-        "2NT – PASS – PASS –3x\nDBL→Max el, Neg ama defansif el aynı zamanda.",
+        "1NT – PASS – PASS –2x",
+        "DBL→ Max el, Neg ama defansif el aynı zamanda.",
+        "1NT – PASS – PASS –2x",
+        "PASS – PASS –DBL → Negative",
+        "1NT – 2x – PASS –PASS",
+        "DBL→ Negative",
+        "2NT – PASS – PASS –3x",
+        "DBL→Max el, Neg ama defansif el aynı zamanda.",
         "2NT – 3x – DBL→ Negative...",
-        "2NT – 3x– PASS –PASS\nDBL→ Negative",
-        "2NT – PASS – 3x – DBL\nPASS→ Olumsuz cevap veya stoper yok. 3x Stayman ise hem stoper varsa hem de olumlu cevap varsa 3 maj ile gosterilir. 3x xfer ise stopere bakılmaksızın olumlu ise gösterilir. 4M ile kabul ediyorduk şimdi 3M ile kabul ederek fiti gösterebileceğiz.",
-        "2NT – PASS – 3x – DBL\nPASS – PASS - RDBL→ Stoper var. Cevap bekliyor. 3 MAJ→ Diğer majör 4 lü. Stoper olsa rdbl idi.\n4x→ 3x Majör sorusuysa 4-4 maj var, xfer ise kabul et.",
-        "1nt mize ceza dbl ı atıldıktan sonraki konuşmalar (Stayman ve Xferler yürürlükte) a) 1NT – DBL – RDBL – pas (RDBL : 2C ye xfer, tek renkli minor eli vadeder) 2♣ – pas - ? pas = C\n2♦ = D b) 1NT – DBL – pas – pas\nRDBL- pas - ? Pas → Cevapçı Sürkontrlu 1NT oynamak istemektedir. 2♣, ♦, ♥, ♠ → 4lü c) 1NT – pas – pas – DBL pas – pas – RDBL → 2C ye xfer (Tek renkli minör el var)",
+        "2NT – 3x– PASS –PASS",
+        "DBL→ Negative",
+        "2NT – PASS – 3x – DBL",
+        "PASS→ Olumsuz cevap veya stoper yok. 3x Stayman ise hem stoper varsa hem de olumlu cevap varsa 3 maj ile gosterilir. 3x xfer ise stopere bakılmaksızın olumlu ise gösterilir. 4M ile kabul ediyorduk şimdi 3M ile kabul ederek fiti gösterebileceğiz.",
+        "2NT – PASS – 3x – DBL",
+        "PASS – PASS - RDBL→ Stoper var. Cevap bekliyor. 3 MAJ→ Diğer majör 4 lü. Stoper olsa rdbl idi.",
+        "4x→ 3x Majör sorusuysa 4-4 maj var, xfer ise kabul et.",
+        "1nt mize ceza dbl ı atıldıktan sonraki konuşmalar (Stayman ve Xferler yürürlükte)",
+        "1NT – DBL – RDBL – pas (RDBL : 2C ye xfer, tek renkli minor eli vadeder) 2♣ – pas - ? pas = C",
+        "2♦ = D",
+        "1NT – DBL – pas – pas",
+        "RDBL- pas - ? Pas → Cevapçı Sürkontrlu 1NT oynamak istemektedir. 2♣, ♦, ♥, ♠ → 4lü",
+        "1NT – pas – pas – DBL pas – pas – RDBL → 2C ye xfer (Tek renkli minör el var)",
         "2♣, ♦, ♥, ♠ → 4lü"
       ],
       "groups": [
@@ -1105,10 +1211,37 @@ globalThis.KAOM_STYLE_21 = {
           "paragraphs": [
             "2NT – PASS – 3x – DBL",
             "PASS – PASS - RDBL→ Stoper var. Cevap bekliyor. 3 MAJ→ Diğer majör 4 lü. Stoper olsa rdbl idi.",
-            "4x→ 3x Majör sorusuysa 4-4 maj var, xfer ise kabul et.",
-            "1nt mize ceza dbl ı atıldıktan sonraki konuşmalar (Stayman ve Xferler yürürlükte) a) 1NT – DBL – RDBL – pas (RDBL : 2C ye xfer, tek renkli minor eli vadeder) 2♣ – pas - ? pas = C",
-            "2♦ = D b) 1NT – DBL – pas – pas",
-            "RDBL- pas - ? Pas → Cevapçı Sürkontrlu 1NT oynamak istemektedir. 2♣, ♦, ♥, ♠ → 4lü c) 1NT – pas – pas – DBL pas – pas – RDBL → 2C ye xfer (Tek renkli minör el var)",
+            "4x→ 3x Majör sorusuysa 4-4 maj var, xfer ise kabul et."
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "1NT’ye ceza kontrundan sonra (Stayman ve transferler devam eder)",
+          "paragraphs": [
+            "1nt mize ceza dbl ı atıldıktan sonraki konuşmalar (Stayman ve Xferler yürürlükte)"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "a) Seçeneği",
+          "paragraphs": [
+            "1NT – DBL – RDBL – pas (RDBL : 2C ye xfer, tek renkli minor eli vadeder) 2♣ – pas - ? pas = C",
+            "2♦ = D"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "b) Seçeneği",
+          "paragraphs": [
+            "1NT – DBL – pas – pas",
+            "RDBL- pas - ? Pas → Cevapçı Sürkontrlu 1NT oynamak istemektedir. 2♣, ♦, ♥, ♠ → 4lü"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "c) Seçeneği",
+          "paragraphs": [
+            "1NT – pas – pas – DBL pas – pas – RDBL → 2C ye xfer (Tek renkli minör el var)",
             "2♣, ♦, ♥, ♠ → 4lü"
           ]
         }
