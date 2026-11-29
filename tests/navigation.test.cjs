@@ -10,13 +10,23 @@ const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</
 function application(initialState = {}) {
   const app = { innerHTML: '' };
   const storage = { value: JSON.stringify(initialState), getItem() { return this.value; }, setItem(k, v) { this.value = v; } };
+  const events = {};
+  const entries = [null];
+  let position = 0;
+  const history = {
+    get state() { return entries[position]; },
+    replaceState(state) { entries[position] = state; },
+    pushState(state) { entries.splice(position + 1); entries.push(state); position++; },
+    back() { if (position) { position--; events.popstate({ state: entries[position] }); } },
+    forward() { if (position + 1 < entries.length) { position++; events.popstate({ state: entries[position] }); } },
+  };
   const context = vm.createContext({
     document: { getElementById: () => app }, localStorage: storage, navigator: {},
-    BRIDGE_LESSONS: globalThis.BRIDGE_LESSONS,
-    scrollTo() {}, addEventListener() {}, setTimeout() {},
+    BRIDGE_LESSONS: globalThis.BRIDGE_LESSONS, history,
+    scrollTo() {}, addEventListener(name, fn) { events[name] = fn; }, setTimeout() {},
   });
   vm.runInContext(script, context);
-  return { context, app, storage };
+  return { context, app, storage, history };
 }
 
 test('home presents the three academy areas and keeps tests accessible', () => {
@@ -29,7 +39,36 @@ test('home presents the three academy areas and keeps tests accessible', () => {
   assert.match(app.innerHTML, /129 soru/);
   assert.match(app.innerHTML, /1 bildim/);
   vm.runInContext("openT('1')", context);
-  assert.match(app.innerHTML, /onclick="testsHome\(\)"/);
+  assert.match(app.innerHTML, /onclick="backToMenu\(\)"/);
+});
+
+test('browser back and forward navigate between menus without duplicate entries', () => {
+  const { context, app, history } = application();
+  vm.runInContext("testsHome();openT('1');go(1)", context);
+  history.back();
+  assert.match(app.innerHTML, /Defans Testleri/);
+  history.back();
+  assert.match(app.innerHTML, /KAOM BRİÇ AKADEMİ/);
+  history.forward();
+  assert.match(app.innerHTML, /Defans Testleri/);
+  vm.runInContext('backToMenu()', context);
+  assert.match(app.innerHTML, /KAOM BRİÇ AKADEMİ/);
+  vm.runInContext("lessonTopics('declarer');lessonShow('declarer','declarer-231')", context);
+  history.back();
+  assert.match(app.innerHTML, /Konu seçerek çalışmaya başla/);
+  history.forward();
+  assert.match(app.innerHTML, /Solumuz Sağımızın rengini atak ettiğinde/);
+  vm.runInContext('backToMenu()', context);
+  history.back();
+  assert.match(app.innerHTML, /KAOM BRİÇ AKADEMİ/);
+});
+
+test('the requested attribution appears on both main and test menus', () => {
+  const { context, app } = application();
+  const attribution = 'Testlerdeki örnekler Winning Card Play - Hugh Kelsey(1979) , Çalışma Sayfalarındaki örnekler Rodwell Files - Eric Rodwell(2011) kitaplarından alınmıştır. Tuncay ALTUN-2027';
+  assert.ok(app.innerHTML.includes(attribution));
+  vm.runInContext('testsHome()', context);
+  assert.ok(app.innerHTML.includes(attribution));
 });
 
 test('resetting tests keeps other stored progress', () => {
