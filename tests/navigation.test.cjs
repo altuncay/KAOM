@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 require('../content/bridge-lessons.js');
 require('../content/basic-bidding.js');
+require('../content/kaom-style-21.js');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
@@ -23,7 +24,8 @@ function application(initialState = {}) {
   };
   const context = vm.createContext({
     document: { getElementById: () => app }, localStorage: storage, navigator: {},
-    BRIDGE_LESSONS: globalThis.BRIDGE_LESSONS, BIDDING_LESSONS: globalThis.BIDDING_LESSONS, history,
+    BRIDGE_LESSONS: globalThis.BRIDGE_LESSONS, BIDDING_LESSONS: globalThis.BIDDING_LESSONS,
+    KAOM_STYLE_21: globalThis.KAOM_STYLE_21, history,
     scrollTo() {}, addEventListener(name, fn) { events[name] = fn; }, setTimeout() {},
   });
   vm.runInContext(script, context);
@@ -34,6 +36,8 @@ test('home presents the three academy areas and keeps tests accessible', () => {
   const { context, app } = application({ '1-a': 1 });
   assert.match(app.innerHTML, /KAOM BRİÇ AKADEMİ/);
   assert.ok(app.innerHTML.indexOf('Temel Seviye Deklare') < app.innerHTML.indexOf('Defans Testleri'));
+  assert.ok(app.innerHTML.indexOf('KAOM Style 2/1') < app.innerHTML.indexOf('Defans Testleri'));
+  assert.ok(app.innerHTML.indexOf('Temel Seviye Deklare') < app.innerHTML.indexOf('KAOM Style 2/1'));
   assert.match(app.innerHTML, /Defans Testleri/);
   assert.match(app.innerHTML, /Defans · İleri Düzey/);
   assert.match(app.innerHTML, /Yer Oyunu · İleri Düzey/);
@@ -103,6 +107,24 @@ test('fit, balance and suit are grouped together while strength remains separate
   const { context, app } = application();
   vm.runInContext("lessonShow('beginner-bidding','beginner-bidding-10')", context);
   assert.match(app.innerHTML, /<p>FİT \(destek\)\s*\nDENGE \(NT\)\nRENK \(tekrarla veya yan renk\)<\/p>\s*<p>&amp; GÜÇ \?<\/p>/);
+});
+
+test('KAOM Style 2/1 lessons follow the PDF order and render suit symbols', () => {
+  const { context, app } = application();
+  const lessons = globalThis.KAOM_STYLE_21.lessons;
+  assert.equal(lessons.length, 21);
+  assert.match(lessons[12].title, /Rakibin NT sine Multi LANDY/);
+  assert.match(lessons[20].title, /Rakip araya girince GF ve nF/);
+  for (const lesson of lessons) {
+    assert.ok(lesson.source.length, lesson.id);
+    assert.doesNotMatch(lesson.title + lesson.source.join(''), /[\uF000-\uF8FF]/, lesson.id);
+  }
+  vm.runInContext("lessonTopics('kaom-style-21')", context);
+  assert.equal((app.innerHTML.match(/onclick="lessonShow\('kaom-style-21'/g) || []).length, 21);
+  vm.runInContext("lessonShow('kaom-style-21','kaom-style21-07')", context);
+  assert.match(app.innerHTML.replace(/<[^>]*>/g, ''), /5\+♥-4♠ 11-16/);
+  assert.match(app.innerHTML, /class="style21-suit r">♥<\/span>/);
+  assert.match(app.innerHTML, /class="style21-suit s">♠<\/span>/);
 });
 
 test('the requested attribution appears on both main and test menus', () => {
