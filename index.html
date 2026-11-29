@@ -152,9 +152,11 @@ return (level||'')+values.map(s=>`<span class="beginner-suit ${SU[s]}">${s}</spa
 });
 }
 function beginnerBlocks(lesson){
-return lesson.source.flatMap(block=>block.items).filter(item=>item.type==='text'
+const items=lesson.source.flatMap(block=>block.items).filter(item=>item.type==='text'
 ?!item.text.startsWith('Aynı şemanın daha net PDF kaynağı')
-:!lesson.pdfPage||item.pdfPage===lesson.pdfPage).map(item=>item.type==='text'
+:!lesson.pdfPage||item.pdfPage===lesson.pdfPage);
+if(lesson.sourceSlide===10)items.splice(0,2,{type:'text',text:items[0].text+'\n'+items[1].text});
+return items.map(item=>item.type==='text'
 ?`<p>${beginnerText(item.text)}</p>`
 :`<p><img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy"></p><a class="beginner-zoom" href="${escapeHtml(item.src)}" target="_blank" rel="noopener">🔍 Şemayı büyüt</a>`).join('');
 }

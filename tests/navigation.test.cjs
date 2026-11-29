@@ -99,6 +99,12 @@ test('beginner bidding notation is rendered as distinct coloured suit symbols', 
   assert.match(examples, /New Minor Forcing \(NmF\)/);
 });
 
+test('fit, balance and suit are grouped together while strength remains separate', () => {
+  const { context, app } = application();
+  vm.runInContext("lessonShow('beginner-bidding','beginner-bidding-10')", context);
+  assert.match(app.innerHTML, /<p>FİT \(destek\)\s*\nDENGE \(NT\)\nRENK \(tekrarla veya yan renk\)<\/p>\s*<p>&amp; GÜÇ \?<\/p>/);
+});
+
 test('the requested attribution appears on both main and test menus', () => {
   const { context, app } = application();
   const attribution = 'Testlerdeki örnekler Winning Card Play - Hugh Kelsey(1979) , Çalışma Sayfalarındaki örnekler Rodwell Files - Eric Rodwell(2011) kitaplarından alınmıştır. Tuncay ALTUN-2027';
