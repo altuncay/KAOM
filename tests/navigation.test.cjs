@@ -76,7 +76,11 @@ test('defense signals show notes before 17 individually hidden answers', () => {
   const { context, app, history } = application();
   vm.runInContext('signalConventions()', context);
   const questionsIndex = app.innerHTML.indexOf('SORU-CEVAP');
-  assert.ok(questionsIndex > app.innerHTML.indexOf('NT kontratında küçük kartla atak'));
+  const discardIndex = app.innerHTML.indexOf('DEFOSLARIMIZ (o/e1st)');
+  assert.ok(discardIndex > app.innerHTML.indexOf('NT kontratında küçük kartla atak'));
+  assert.ok(questionsIndex > discardIndex);
+  assert.match(app.innerHTML, /ilk atılan sayı kartıyla hem o rengi isteyip istemediğinizi/);
+  assert.match(app.innerHTML, /Düşük çift kart[\s\S]*?Atılan rengi istemez, düşük yan rengi gösterir\./);
   assert.equal((app.innerHTML.match(/class="card signal-question"/g) || []).length, 17);
   assert.equal((app.innerHTML.match(/class="signal-answer-toggle"/g) || []).length, 17);
   assert.equal((app.innerHTML.match(/class="signal-answer" id="signal-answer-\d+" hidden>/g) || []).length, 17);

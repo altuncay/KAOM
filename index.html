@@ -89,6 +89,11 @@ footer.club-note{margin:18px 2px 0;text-align:center;color:var(--mu);font-size:1
 .signal-note-card ul{margin:0;padding-left:19px}
 .signal-note-card li{padding:2px 0;line-height:1.5}
 .signal-rule{margin:12px 0 0;background:linear-gradient(135deg,rgba(134,199,122,.2),rgba(245,165,80,.15));border-radius:14px;padding:12px;font-size:14px}
+.signal-discard{border-top-color:#f5a550}
+.signal-discard-intro{margin:0 0 12px;background:var(--bg);border-radius:12px;padding:12px;line-height:1.55}
+.signal-discard-card h3{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.signal-discard-card h3 span{color:var(--mu);font-weight:600;font-size:13px}
+.signal-discard-card p{margin:0;line-height:1.5}
 .signal-question{border-left:5px solid #f5a550}
 .signal-question-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
 .signal-question-number{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;background:#ffead3;color:#99430b;font-weight:800}
@@ -182,10 +187,12 @@ const lessonKey=lesson=>'lesson:'+lesson.id;
 const escapeHtml=text=>text.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function signalConventions(){route('signals');cur=null;
 const notes=DEFENSE_SIGNALS.sections.map((section,index)=>`<section class="card signal-section"><div class="lab">Bilgi notu ${index+1}</div><h2>${escapeHtml(section.title)}</h2><div class="signal-cards">${section.cards.map(card=>`<article class="signal-note-card"><h3>${escapeHtml(card.title)}</h3><ul>${card.points.map(point=>`<li>${escapeHtml(point)}</li>`).join('')}</ul></article>`).join('')}</div>${section.rule?`<div class="signal-rule"><b>Hatırlatma</b><br>${escapeHtml(section.rule)}</div>`:''}</section>`).join('');
+const discardSignals=DEFENSE_SIGNALS.discardSignals;
+const discardSection=`<section class="card signal-section signal-discard"><div class="lab">Savunma anlaşmamız</div><h2>${escapeHtml(discardSignals.title)}</h2><p class="signal-discard-intro">${escapeHtml(discardSignals.intro)}</p><div class="signal-cards">${discardSignals.rules.map(rule=>`<article class="signal-note-card signal-discard-card"><h3>${escapeHtml(rule.title)}<span>(${escapeHtml(rule.cards)})</span></h3><p>${escapeHtml(rule.meaning)}</p></article>`).join('')}</div></section>`;
 const questionMarkup=DEFENSE_SIGNALS.questions.map((item,index)=>`<article class="card signal-question"><div class="signal-question-head"><span class="signal-question-number">${index+1}</span><p>${escapeHtml(item.question)}</p></div><button class="signal-answer-toggle" type="button" aria-expanded="false" aria-controls="signal-answer-${index}" onclick="signalReveal(this)">👀 Cevabı göster</button><div class="signal-answer" id="signal-answer-${index}" hidden>${escapeHtml(item.answer)}</div></article>`).join('');
 app.innerHTML=`<button class="section-back" onclick="backToMenu()">← Ana Sayfa</button><header><div class="brand"><img src="kaom_logo.jpeg" alt="KAOM logosu"><div class="brand-copy"><h1>Haberleşme Sinyallerimiz</h1><p>Defans anlaşmalarımızı öğrenelim, sonra kendimizi sınayalım</p></div></div></header>
 <div class="signal-banner"><strong>Önce bilgileri gözden geçir</strong><p>Apel, sayı ve preferans sinyallerini; atak ve yer bilgisiyle birlikte değerlendir.</p><div class="signal-order">${DEFENSE_SIGNALS.signals.map((signal,index)=>`<div class="signal-order-item"><b>${index+1}. ${escapeHtml(signal.name)}</b><span>${escapeHtml(signal.meaning)}</span></div>`).join('')}</div><div class="signal-sequence">${escapeHtml(DEFENSE_SIGNALS.sequence)}</div></div>
-${notes}<div class="lab">SORU-CEVAP · ${DEFENSE_SIGNALS.questions.length} soru</div><p class="warn">Önce kendi yanıtını düşün, sonra ilgili cevabı aç.</p>${questionMarkup}<p class="warn">Kaynak notu · ${escapeHtml(DEFENSE_SIGNALS.sourceDate)}</p>`;scrollTo(0,0)}
+${notes}${discardSection}<div class="lab">SORU-CEVAP · ${DEFENSE_SIGNALS.questions.length} soru</div><p class="warn">Önce kendi yanıtını düşün, sonra ilgili cevabı aç.</p>${questionMarkup}<p class="warn">Kaynak notu · ${escapeHtml(DEFENSE_SIGNALS.sourceDate)}</p>`;scrollTo(0,0)}
 function signalReveal(button){const answer=button.nextElementSibling;const expanded=button.getAttribute('aria-expanded')==='true';answer.hidden=expanded;button.setAttribute('aria-expanded',String(!expanded));button.textContent=expanded?'👀 Cevabı göster':'🙈 Cevabı gizle'}
 const lessonGroup=id=>id==='beginner-bidding'
 ?BIDDING_LESSONS.groups.find(group=>group.id===id)
