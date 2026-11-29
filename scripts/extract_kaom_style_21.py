@@ -145,6 +145,160 @@ def join_page_continuations(paragraphs):
     return joined
 
 
+def section(label, *paragraphs, kind="example"):
+    return {
+        "kind": kind,
+        "label": label,
+        "paragraphs": [paragraph for paragraph in paragraphs if paragraph.strip()],
+    }
+
+
+def lesson_one_layout(p):
+    pair_opening, pair_responses = p[3].splitlines()
+    mathe_intro, mathe_opening = p[9].splitlines()
+    invite_note, asking_sequence = p[11].splitlines()
+    return [
+        section("Forcing 1NT kapsamı", p[0], kind="text"),
+        section("1♠–1NT–2x–2♠", p[1], p[2]),
+        section("1M–2M: fitli davet", pair_opening),
+        section("1M–3M: davet eli seçenekleri", pair_responses),
+        section("1M–1NT–2X–3M: dengeli fitli davet", p[4], p[5]),
+        section("1M–1NT: açanın rebid seçenekleri", p[6]),
+        section("1M–1NT–2m–2M–2NT: davet", p[7]),
+        section("1M–1NT–2M–2NT: fit olmayan davet", p[8]),
+        section("Mathe sorgusu: ortak davet ettiğinde", mathe_intro, mathe_opening, p[10]),
+        section("1M–3M sonrası Mathe sorgusu", invite_note, asking_sequence, p[12], p[13]),
+    ]
+
+
+def lesson_two_layout(p):
+    intervention_note, example = p[1].split("Ör;", 1)
+    return [
+        section("1M–2NT: açanın cevapları", p[0]),
+        section("Rakip araya girerse: Jacoby yerine Truscott", intervention_note, kind="text"),
+        section("1M–(X)–2NT: Truscott devamı", "Ör;" + example),
+    ]
+
+
+def lesson_three_layout(p):
+    return [
+        section("New Minor Forcing: temel koşullar", p[0], kind="text"),
+        section("1♦–1♠–1NT–2♣: NmF", p[1], p[2]),
+        section("1♣–1♥–1NT–2♦: NmF", p[3], p[4]),
+        section("1♦–1♠–2NT–3♣: NmF", p[5], p[6]),
+        section("1♣–1♠–2NT–3♦: NmF", p[7], p[8]),
+        section("Majör açışından sonra NmF", p[9], kind="text"),
+        section("1♥–1♠–1NT–2♣", p[10], p[11]),
+        section("1♥–1♠–1NT–2♦", p[12], p[13]),
+        section("12–14 / 11+ puanlı örneklerin kapsamı", p[14], kind="text"),
+        section("Örnek 1: 1♦–1♠–1NT–2♣", p[15], p[16]),
+        section("Örnek 2: 1♣–1♥–1NT–2♦", p[17], p[18]),
+        section("Örnek 3: 1♥–1♠–1NT–2♣", p[19], p[20]),
+        section("Örnek 4: 1♥–1♠–1NT–2♦", p[21], p[22]),
+        section("NmF cevabında Hardy’s Style", p[23], kind="text"),
+        section("NmF sonrası açanda fit varsa", p[24], p[25], kind="text"),
+        section("NmF sonrası açanda fit yoksa", p[26], p[27], p[28], kind="text"),
+        section("Fitli örnek: 1♦–1♠–1NT–2♣", p[29], p[30], p[31], p[32]),
+        section("Fitli örnek: 1♣–1♥–1NT–2♦–3♣", p[33], p[34], p[35], p[36]),
+        section("Fitli örnek: 1♣–1♥–1NT–2♦–3♦", p[37], p[38], p[39], p[40]),
+    ]
+
+
+def lesson_four_layout(p):
+    introduction, opening = p[0].splitlines()
+    return [
+        section("2/1’in amacı", introduction, kind="text"),
+        section("1♥–2♣: açanın devamları", opening, p[1], p[2], p[3], p[4], p[5]),
+        section("1♠–2♥–3♦: dördüncü renk", p[6], p[7]),
+        section("1♠–2♦–3♣: dördüncü renk", p[8], p[9]),
+        section("1♦–2♣: açanın öncelikli devamı", p[10]),
+        section("2/1 sonrası sıçrama yaklaşımı", p[11], kind="text"),
+    ]
+
+
+def lesson_five_layout(p):
+    return [
+        section("1NT açışına doğrudan cevaplar", *p[:8]),
+        section("1NT–3♣: minör oyun / şlem araştırması", p[8]),
+        section("1NT–2♣–2♥–2♠: pik daveti", p[9], p[10]),
+        section("1NT–2♠–2NT: maksimum el, 3'lü fit", p[11]),
+        section("1NT–2NT–3♣: maksimum el, 3'lü fit", p[12], p[13]),
+        section("Majör transferi sonrası 4M: dengeli şlem daveti", p[14], p[15]),
+        section("1NT–2♣–2♥–3♠: kör şlem daveti", p[16], p[17]),
+        section("1NT–2♣–2♠–3♥: pik şlem daveti", p[18], p[19]),
+        section("Smolen: temel açıklama", p[20], kind="text"),
+        section("Smolen: 5-4 majörle to play / GF", p[21], p[22], p[23]),
+        section("Smolen örneği: 6♠–4♥", p[24], p[25], p[26]),
+        section("Smolen örneği: 4♠–6♥", p[27], p[28], p[29]),
+    ]
+
+
+def lesson_six_layout(p):
+    common, first_reply = p[12].split("(1) ...", 1)
+    return [
+        section("İmkânsız 2♠: limit tutuş ve el örnekleri", p[0], p[1], p[2]),
+        section("3 seviyesinde yeni renk: değer gösterir", p[3], kind="text"),
+        section("1♥–1NT–2♣/2♦–2♠: açanın rebidleri", p[4], p[5], p[6], p[7], p[8]),
+        section("Örnek el", p[9], kind="text"),
+        section("İki devam örneğinin ortak açıklaması", common, kind="text"),
+        section("Örnek (1): 1♥–1NT–2♦", p[10], "(1) ..." + first_reply),
+        section("Örnek (2): 1♥–1NT–2♥", p[11], p[13]),
+    ]
+
+
+def lesson_seven_layout(p):
+    left = []
+    right = []
+    for paragraph in p[9:16]:
+        left_call, separator, right_call = paragraph.partition(" · ")
+        if left_call.strip():
+            left.append(left_call.strip())
+        if separator and right_call.strip():
+            right.append(right_call.strip())
+    return [
+        section("2♦ açışına ilk cevaplar", p[0], p[1], p[2]),
+        section("2♦–2NT: GF el sorgusu ve açanın cevapları", p[3], *p[4:8], p[8]),
+        section("2♦–3♣: açanın devamları", *left),
+        section("2♦–3♦: açanın devamları", *right),
+        section("2♦–2♥/2♠: to play sonrası maksimum açanın devamları", *p[16:19]),
+        section("2♦ açışına rakip müdahale ederse", p[19], kind="text"),
+    ]
+
+
+def lesson_eight_layout(p):
+    invitation, notes = p[3].split(" 2H den sonra", 1)
+    no_gf_note, alternative = notes.split(" NOT:", 1)
+    return [
+        section("1♦–2♥: Reverse Flannery, 5♠+4♥", p[0]),
+        section("Açanın (1) normal eli: pass/düzelt veya minöre dön", p[1]),
+        section("Açanın (2) 2NT rebidi: 2254/1354, 17–18 puan", p[2]),
+        section("Açanın (3) 3M rebidi: fitli davet", invitation),
+        section("2♥ sonrası GF yok", "2H den sonra" + no_gf_note, "NOT:" + alternative,
+                kind="text"),
+    ]
+
+
+def lesson_ten_layout(p):
+    return [
+        section("2NT açışına doğrudan cevaplar", *p[:5]),
+        section("2NT–3♣: Stayman", p[5]),
+        section("2NT–3♣–3♦: 4-5 majör", p[6]),
+        section("2NT–3♣–3NT: 6-4/4-6 majör", p[7]),
+        section("2NT–3♦/3♥: transfer sonrası fit", p[8], p[9], p[10]),
+        section("2NT–3♠: minör ası ve devamı", p[11], p[12]),
+        section("2NT–4♣: karo + majör void", p[13], p[14]),
+        section("Transferle tatlı şlem daveti", p[15], p[16]),
+    ]
+
+
+def lesson_eleven_layout(p):
+    return [
+        section("Inverted Minor sonrası genel yaklaşım", p[0], kind="text"),
+        section("Örnek 1: 1♦–2♦–2NT–3♠", *p[1:8]),
+        section("Örnek 2: 1♣–2♣–2♥–3♦", *p[8:15]),
+    ]
+
+
 def lesson_nine_layout(paragraphs):
     preamble = paragraphs[0].splitlines()
     left_opening, right_opening = preamble[1].split(" · ", 1)
@@ -167,15 +321,16 @@ def lesson_nine_layout(paragraphs):
                            for line in paragraph.splitlines() if line.strip())
 
     groups = [
-        {"kind": "example", "paragraphs": [
+        section("Minör açış + 1M cevabı sonrası 2NT",
             left_opening.strip(), left_nt.strip(), left_note.strip(), *left_calls,
-        ]},
-        {"kind": "example", "paragraphs": [
+        ),
+        section("Majör açış + 1NT cevabı sonrası 2NT",
             right_opening.strip(), right_nt.strip(), right_note.strip(), *right_calls,
-        ]},
+        ),
     ]
 
-    for index in (11, 13):
+    for index, label in ((11, "1♥–1NT–2NT: transfer ve devamı"),
+                         (13, "1♥–1NT–2NT: şlem araştırması")):
         calls = [
             line.strip()
             for example in paragraphs[index:index + 2]
@@ -183,7 +338,7 @@ def lesson_nine_layout(paragraphs):
             if line.strip()
         ]
         if calls:
-            groups.append({"kind": "example", "paragraphs": calls})
+            groups.append(section(label, *calls))
     calls = [
         line.strip()
         for example in paragraphs[15:]
@@ -191,8 +346,81 @@ def lesson_nine_layout(paragraphs):
         if line.strip()
     ]
     if calls:
-        groups.append({"kind": "example", "paragraphs": calls})
+        groups.append(section("1♠–1NT–2NT: kör fiti", *calls))
     return groups
+
+
+def lesson_fifteen_layout(p):
+    return [
+        section("2♦ Multi’ye kontr: negatif", p[0]),
+        section("2♦ Multi’ye 2♥: negatif", p[1]),
+        section("2♦ Multi’ye 2♠: natürel", p[2]),
+        section("2♦ Multi’ye 2NT: dengeli", p[3]),
+        section("2♦ Multi’ye 3♣: natürel trefl", p[4]),
+        section("2♦ Multi’ye 3♦: natürel karo", p[5]),
+        section("2♦ Multi’ye 3♥: natürel kör", p[6]),
+        section("2♦ Multi’ye 3♠: kuvvetli natürel pik", p[7]),
+        section("2♦ Multi’ye 3NT: oynamak için", p[8]),
+        section("2♦ Multi’ye 4♣/4♦: minör + majör 5-5", p[9]),
+    ]
+
+
+def lesson_seventeen_layout(p):
+    fourth_suit, opener_note = p[7].split(" Cevapçının", 1)
+    return [
+        section("2♣–2♦–3♥: koz ve şlem ilgisi", p[0], p[1]),
+        section("1M–1NT–4M: as ve şlem fazlası", p[2], p[3]),
+        section("Namyats: kuvvetli majör açışı", p[4], p[5], kind="text"),
+        section("Namyats 4♣: körler", p[6], p[8]),
+        section("Namyats 4♦: pikler", fourth_suit, p[9]),
+        section("Namyats devamı: üst renk ve kayıp kontrolü",
+                "Cevapçının" + opener_note, p[10], kind="text"),
+    ]
+
+
+def lesson_eighteen_layout(p):
+    return [
+        section("Kuvvetli majör fitinde genel ilke", p[0], kind="text"),
+        section("1♥–2NT: Jacoby", p[1]),
+        section("1M–3M: fitli GF", p[2]),
+        section("4♣/4♦/4♥: 10-12 puan, 4+ fit", p[3]),
+        section("Direkt 4NT: kuvvetli kontrol eli", p[4]),
+        section("1♥–4♠: Voidwood", p[5]),
+        section("1M açışına kontr sonrası devre dışı kalanlar", p[6], kind="text"),
+    ]
+
+
+def lesson_nineteen_layout(p):
+    last_pair, second_auction = p[5].split(" (P)-P-(3M)-4min=", 1)
+    return [
+        section("Rakibin 3 seviyeli açışına genel yaklaşım", p[0], kind="text"),
+        section("Rakip 3x açtıktan sonra 3NT: oynamak için", p[1]),
+        section("(3m)–P–(3NT)–4 diğer minör: iki renkli 5-5", p[2]),
+        section("(3♦)–P–P–4♣: karo + majör 5-5", p[3]),
+        section("(3♣)–P–P–4♦: trefl + majör 5-5", p[4]),
+        section("(3M)–P–P–4min: minör + diğer majör 5-5", last_pair),
+        section("(P)–P–(3M)–4min: minör + diğer majör 5-5",
+                "(P)-P-(3M)-4min=" + second_auction),
+    ]
+
+
+def lesson_twenty_layout(p):
+    penalty, majors = p[0].splitlines()
+    return [
+        section("1X–(1NT)–kontr: ceza", penalty),
+        section("1X–(1NT)–2♣: majörler ve devamı", majors, p[1]),
+    ]
+
+
+def lesson_twenty_one_layout(p):
+    notrump, fit_response = p[1].splitlines()
+    return [
+        section("1♠–(2♣)–2♦/2♥: 1 tur forcing", p[0]),
+        section("1♠–(2♣)–2NT: fitsiz davet", notrump),
+        section("1M–(2x)–3x: 3+ fit", fit_response),
+        section("Rakip girdikten sonra renk tekrarları", p[2], kind="text"),
+        section("1♥–(1♠)–2♣–2♦–(P)–3♣", p[3], p[4]),
+    ]
 
 
 def lesson_twelve_layout(paragraphs):
@@ -266,6 +494,9 @@ def lesson_twelve_layout(paragraphs):
 
 
 def lesson_thirteen_layout(paragraphs):
+    diamond_x_responses = paragraphs[9].splitlines()
+    if len(diamond_x_responses) != 4:
+        raise ValueError("Unexpected 2♦-X responses in topic 13")
     return [
         {
             "kind": "example",
@@ -283,18 +514,19 @@ def lesson_thirteen_layout(paragraphs):
         {
             "kind": "example",
             "label": "İlk yerden 2♦: en az 6 kartlı bir majör",
-            "paragraphs": [paragraphs[6].strip(), paragraphs[7].strip(), *[
-                item.strip() for item in paragraphs[8].splitlines()
-                if item.strip() and not item.strip().startswith("1NT ye direk 2NT")
+            "paragraphs": [paragraphs[6].strip(), paragraphs[7].strip()],
+        },
+        {
+            "kind": "example",
+            "label": "2♦ üzerine kontr: Pass, XX veya 2M",
+            "paragraphs": [paragraphs[8].strip(), *[
+                item.strip() for item in diamond_x_responses[:3]
             ]],
         },
         {
             "kind": "example",
             "label": "İlk yerden 2NT: minörler",
-            "paragraphs": [
-                line.strip() for line in paragraphs[9].splitlines()
-                if line.strip().startswith("1NT ye direk 2NT")
-            ],
+            "paragraphs": [diamond_x_responses[3].strip()],
         },
         {
             "kind": "text",
@@ -327,6 +559,33 @@ def lesson_thirteen_layout(paragraphs):
 
 def lesson_fourteen_layout(groups):
     final_group = groups[-1]
+    earlier_groups = groups[:-1]
+    earlier_labels = [
+        "1NT–Pass–2x–DBL: olumsuz cevaplar",
+        "1NT–Pass–2x–DBL–Pass–Pass: sürkontr",
+        "1NT–Pass–2x–2y: olumlu cevaplar",
+        "1NT–2x–DBL: negatif giriş",
+        "1NT–Pass–Pass–2x–DBL: maksimum el",
+        "1NT–Pass–Pass–2x–Pass–Pass–DBL: negatif",
+        "1NT–2x–Pass–Pass–DBL: negatif",
+        "2NT–3x–DBL: negatif",
+        "2NT–3x–Pass–Pass–DBL: negatif",
+        "2NT–Pass–3x–DBL: pas cevabı",
+    ]
+    if len(earlier_groups) != len(earlier_labels):
+        raise ValueError("Unexpected conversation groups in topic 14")
+    for group, label in zip(earlier_groups, earlier_labels):
+        group["label"] = label
+    split_group = earlier_groups[6]
+    split_index = next(
+        index for index, paragraph in enumerate(split_group["paragraphs"])
+        if paragraph.startswith("2NT – PASS – PASS –3x")
+    )
+    earlier_groups[6:7] = [
+        section(earlier_labels[6], *split_group["paragraphs"][:split_index]),
+        section("2NT–Pass–Pass–3x–DBL: maksimum el",
+                *split_group["paragraphs"][split_index:]),
+    ]
     intro_index = next(
         index for index, paragraph in enumerate(final_group["paragraphs"])
         if paragraph.startswith("1nt mize ceza dbl")
@@ -340,6 +599,7 @@ def lesson_fourteen_layout(groups):
     rebuilt = [
         {
             "kind": "example",
+            "label": "2NT–Pass–3x–DBL–Pass–Pass: sürkontrla devam",
             "paragraphs": before_options,
         },
         {
@@ -354,7 +614,7 @@ def lesson_fourteen_layout(groups):
             "label": f"{label}) Seçeneği",
             "paragraphs": [line.strip() for line in content.splitlines() if line.strip()],
         })
-    return [*groups[:-1], *rebuilt]
+    return [*earlier_groups, *rebuilt]
 
 
 def lesson_sixteen_layout(paragraphs):
@@ -473,7 +733,23 @@ def main():
             "source": paragraphs,
             "groups": topic_groups(paragraphs),
         }
-        if number == 9:
+        if number == 1:
+            lesson["groups"] = lesson_one_layout(paragraphs)
+        elif number == 2:
+            lesson["groups"] = lesson_two_layout(paragraphs)
+        elif number == 3:
+            lesson["groups"] = lesson_three_layout(paragraphs)
+        elif number == 4:
+            lesson["groups"] = lesson_four_layout(paragraphs)
+        elif number == 5:
+            lesson["groups"] = lesson_five_layout(paragraphs)
+        elif number == 6:
+            lesson["groups"] = lesson_six_layout(paragraphs)
+        elif number == 7:
+            lesson["groups"] = lesson_seven_layout(paragraphs)
+        elif number == 8:
+            lesson["groups"] = lesson_eight_layout(paragraphs)
+        elif number == 9:
             lesson["title"] += " konuşmalar"
             lesson["groups"] = lesson_nine_layout(paragraphs)
         elif number == 12:
@@ -484,7 +760,23 @@ def main():
             lesson["groups"] = lesson_fourteen_layout(lesson["groups"])
         elif number == 16:
             lesson["groups"] = lesson_sixteen_layout(paragraphs)
-        if number in (9, 12, 13, 14, 16):
+        elif number == 10:
+            lesson["groups"] = lesson_ten_layout(paragraphs)
+        elif number == 11:
+            lesson["groups"] = lesson_eleven_layout(paragraphs)
+        elif number == 15:
+            lesson["groups"] = lesson_fifteen_layout(paragraphs)
+        elif number == 17:
+            lesson["groups"] = lesson_seventeen_layout(paragraphs)
+        elif number == 18:
+            lesson["groups"] = lesson_eighteen_layout(paragraphs)
+        elif number == 19:
+            lesson["groups"] = lesson_nineteen_layout(paragraphs)
+        elif number == 20:
+            lesson["groups"] = lesson_twenty_layout(paragraphs)
+        elif number == 21:
+            lesson["groups"] = lesson_twenty_one_layout(paragraphs)
+        if number in range(1, 22):
             for group in lesson["groups"]:
                 group["paragraphs"] = [
                     line.strip()
@@ -492,6 +784,7 @@ def main():
                     for line in paragraph.splitlines()
                     if line.strip()
                 ]
+        if number in (9, 12, 13, 14, 16):
             lesson["source"] = [
                 text for group in lesson["groups"] for text in group["paragraphs"]
             ]

@@ -118,10 +118,14 @@ test('KAOM Style 2/1 lessons follow the PDF order and render suit symbols', () =
   for (const lesson of lessons) {
     assert.ok(lesson.source.length, lesson.id);
     assert.ok(lesson.groups.length, lesson.id);
+    assert.ok(lesson.groups.every(group => group.label), `${lesson.id}: every group is labeled`);
+    const sourceWords = texts => texts.flatMap(text =>
+      text.match(/[\p{L}\p{N}]+|[♠♥♦♣]/gu) || [],
+    ).sort();
     assert.deepEqual(
-      Array.from(lesson.groups.flatMap(group => group.paragraphs)),
-      Array.from(lesson.source.flatMap(source => source.split('\n'))),
-      `${lesson.id}: grouped paragraphs preserve the source text`,
+      sourceWords(lesson.groups.flatMap(group => group.paragraphs)),
+      sourceWords(lesson.source),
+      `${lesson.id}: groups preserve all source words and suit symbols`,
     );
     assert.doesNotMatch(lesson.title + lesson.source.join(''), /[\uF000-\uF8FF]/, lesson.id);
   }
@@ -130,14 +134,19 @@ test('KAOM Style 2/1 lessons follow the PDF order and render suit symbols', () =
   assert.ok(lessonTwelve.groups.some(group => group.label === '1♦–2♥: Reverse Flannery'));
   assert.ok(lessonTwelve.groups.some(group => group.label === 'Kuvvetli devam konuşmaları'));
   const lessonThirteen = lessons[12];
-  assert.equal(lessonThirteen.groups.length, 8);
+  assert.equal(lessonThirteen.groups.length, 9);
   const twoDiamondInterference = lessonThirteen.groups.find(group =>
     group.label === 'İlk yerden 2♦: en az 6 kartlı bir majör');
+  const doubledDiamondOpening = lessonThirteen.groups.find(group =>
+    group.label === '2♦ üzerine kontr: Pass, XX veya 2M');
   const twoNotrumpInterference = lessonThirteen.groups.find(group =>
     group.label === 'İlk yerden 2NT: minörler');
-  assert.ok(twoDiamondInterference.paragraphs.includes('2♦ ya X ile müdahale edilirse;'));
+  assert.ok(twoDiamondInterference.paragraphs.some(text => text.includes('1NT ye 2♦ uzun')));
+  assert.ok(doubledDiamondOpening.paragraphs.some(text => text.includes('Pass →Karolar to play')));
+  assert.ok(doubledDiamondOpening.paragraphs.some(text => text.includes('XX → P/C')));
+  assert.ok(doubledDiamondOpening.paragraphs.some(text => text.includes('2M →to play')));
   assert.ok(twoNotrumpInterference.paragraphs.some(text => text.includes('1NT ye direk 2NT')));
-  assert.ok(!twoDiamondInterference.paragraphs.some(text => text.includes('direk 2NT')));
+  assert.ok(!doubledDiamondOpening.paragraphs.some(text => text.includes('direk 2NT')));
   const lessonFourteen = lessons[13];
   const optionA = lessonFourteen.groups.find(group => group.label === 'a) Seçeneği');
   const optionB = lessonFourteen.groups.find(group => group.label === 'b) Seçeneği');
@@ -164,6 +173,20 @@ test('KAOM Style 2/1 lessons follow the PDF order and render suit symbols', () =
   assert.ok(minorOpenerContinuation.paragraphs.some(text => text.includes('4maj')));
   assert.ok(doubledOpening.paragraphs.some(text => text.includes('SOS 5-4-4')));
   assert.ok(opponentIntervention.paragraphs.some(text => text.includes('ceza')));
+  assert.ok(lessons[4].groups.some(group => group.label === 'Smolen örneği: 6♠–4♥'));
+  assert.ok(lessons[4].groups.some(group => group.label === 'Smolen örneği: 4♠–6♥'));
+  const firstTwoOverOne = lessons[3].groups.find(group =>
+    group.label === '1♥–2♣: açanın devamları');
+  assert.ok(firstTwoOverOne.paragraphs.includes('1♥-2♣ (3+)'));
+  assert.ok(firstTwoOverOne.paragraphs.some(text => text.startsWith('2♥;5+♥')));
+  assert.ok(lessons[6].groups.some(group => group.label === '2♦–3♣: açanın devamları'));
+  assert.ok(lessons[6].groups.some(group => group.label === '2♦–3♦: açanın devamları'));
+  assert.equal(lessons[14].groups.length, 10);
+  assert.ok(lessons[14].groups.every(group => group.label.startsWith('2♦ Multi')));
+  assert.ok(lessons[18].groups.some(group => group.label.startsWith('(3♦)–P–P–4♣')));
+  assert.ok(lessons[18].groups.some(group => group.label.startsWith('(3♣)–P–P–4♦')));
+  assert.equal(lessons[19].groups.length, 2);
+  assert.ok(lessons[20].groups.some(group => group.label.includes('2NT: fitsiz davet')));
   const firstHand = lessons[0].groups.find(group => group.paragraphs.includes('1♠ - 1NT'));
   assert.ok(firstHand.paragraphs.includes('2x – 2♠ ; 5-7 p fitli el ya da 2443 tarz bir el de olabilir'));
   const secondHand = lessons[0].groups.find(group => group.paragraphs.includes('1♥-3♥'));

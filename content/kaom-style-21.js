@@ -27,12 +27,14 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "text",
+          "label": "Forcing 1NT kapsamı",
           "paragraphs": [
             "Yalnızca ortak 1M açtığında kullanılır! 1M-1NT→ 5-12 any el"
           ]
         },
         {
           "kind": "example",
+          "label": "1♠–1NT–2x–2♠",
           "paragraphs": [
             "1♠ - 1NT",
             "2x – 2♠ ; 5-7 p fitli el ya da 2443 tarz bir el de olabilir"
@@ -40,18 +42,21 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1M–2M: fitli davet",
           "paragraphs": [
             "1M-2M; 8-9(10) fit"
           ]
         },
         {
           "kind": "example",
+          "label": "1M–3M: davet eli seçenekleri",
           "paragraphs": [
             "1M-3M; 11-12 ya 3lü dengesiz davet ya da 4lü dengeli el davet"
           ]
         },
         {
           "kind": "example",
+          "label": "1M–1NT–2X–3M: dengeli fitli davet",
           "paragraphs": [
             "1M-1NT",
             "2X-3M; 3lü dengeli 11-12",
@@ -60,6 +65,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1M–1NT: açanın rebid seçenekleri",
           "paragraphs": [
             "1M-1NT",
             "2m; 3+m 17’ye kadar puan olabilir majör 6lı olamaz",
@@ -71,6 +77,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1M–1NT–2m–2M–2NT: davet",
           "paragraphs": [
             "1M-1NT",
             "2m-2M",
@@ -79,34 +86,27 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1M–1NT–2M–2NT: fit olmayan davet",
           "paragraphs": [
             "1M-1NT",
             "2M-2NT; 11-12 Davet fit kesin yok"
           ]
         },
         {
-          "kind": "text",
-          "paragraphs": [
-            "Mathe Sorgusu Ortağımız bizi davet ettiğinde;"
-          ]
-        },
-        {
           "kind": "example",
+          "label": "Mathe sorgusu: ortak davet ettiğinde",
           "paragraphs": [
+            "Mathe Sorgusu Ortağımız bizi davet ettiğinde;",
             "1M-1NT",
             "2X-3M ile dengeli 3lü fit 11-12 p olduğunu söyledi eğer kabul eden bir elimiz varsa ve 5332 ise 3NT deriz elimizde dengesizlik varsa ya da 5422 isek 4M deriz"
           ]
         },
         {
           "kind": "example",
+          "label": "1M–3M sonrası Mathe sorgusu",
           "paragraphs": [
             "1M-3M’ün 3lü dengesiz ya da 4 lü dengeli olduğunu biliyoruz bunu %90 4M’e tamamlarız fakat bizde fazlası varsa ve belki olası şlem için ortağın dengesizliğini merak ediyorsak",
-            "3M deklaresinin bir üstü ile ortağın elini sorarız. Örneğin;"
-          ]
-        },
-        {
-          "kind": "example",
-          "paragraphs": [
+            "3M deklaresinin bir üstü ile ortağın elini sorarız. Örneğin;",
             "1♥-3♥",
             "3♠-3NT;pik tek",
             "4X;x’ler tek",
@@ -125,6 +125,7 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "1M–2NT: açanın cevapları",
           "paragraphs": [
             "1M-2NT",
             "3X; splinter ( 18-19 bile olsak öncelik teki göstermek )",
@@ -136,13 +137,16 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "text",
+          "label": "Rakip araya girerse: Jacoby yerine Truscott",
           "paragraphs": [
-            "NOT; Rakip araya girdiğinde bozulur !!! X ile araya girilmişse Truscott konvansiyonunu kullanırız Ör;"
+            "NOT; Rakip araya girdiğinde bozulur !!! X ile araya girilmişse Truscott konvansiyonunu kullanırız"
           ]
         },
         {
           "kind": "example",
+          "label": "1M–(X)–2NT: Truscott devamı",
           "paragraphs": [
+            "Ör;",
             "1M-(X)-2NT; 11+p 3+fit",
             "3M;Puan az",
             "4M;Daveti kabul eden el",
@@ -200,12 +204,14 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "text",
+          "label": "New Minor Forcing: temel koşullar",
           "paragraphs": [
             "1♣ /1♦ oyun açan oyuncunun ortağı 1♥ /1♠ derse, ardından açan 2. deklaresinde 1NT/2NT ile puanını ve dengeli olduğunu net şekilde belirtikten sonra cevapçı majörünün en az 5 adet olduğunu ve en az 11 puanı olduğunu DİĞER minörünü söyleyerek yani NmF ile gösterir. KESİN ALERT EDİLMELİDİR... Örnekler;"
           ]
         },
         {
           "kind": "example",
+          "label": "1♦–1♠–1NT–2♣: NmF",
           "paragraphs": [
             "1♦ - 1♠;",
             "1N - 2♣ NmF"
@@ -213,6 +219,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♣–1♥–1NT–2♦: NmF",
           "paragraphs": [
             "1♣ - 1♥;",
             "1N - 2♦ NmF"
@@ -220,6 +227,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♦–1♠–2NT–3♣: NmF",
           "paragraphs": [
             "1♦ - 1♠;",
             "2N - 3♣ NmF"
@@ -227,6 +235,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♣–1♠–2NT–3♦: NmF",
           "paragraphs": [
             "1♣ - 1♠;",
             "2N - 3♦ NmF"
@@ -234,12 +243,14 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "text",
+          "label": "Majör açışından sonra NmF",
           "paragraphs": [
             "Bazen majör açtığımızda da NmF kullanarak yine 11+ elimizi anlatırız."
           ]
         },
         {
           "kind": "example",
+          "label": "1♥–1♠–1NT–2♣",
           "paragraphs": [
             "1♥ - 1♠;",
             "1N - 2♣"
@@ -247,14 +258,22 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♥–1♠–1NT–2♦",
           "paragraphs": [
             "1♥ - 1♠;",
-            "1N - 2♦",
+            "1N - 2♦"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "12–14 / 11+ puanlı örneklerin kapsamı",
+          "paragraphs": [
             "Şu örneklerin tümünde açanın eli 12-14, cevapçının eli 11+p dır."
           ]
         },
         {
           "kind": "example",
+          "label": "Örnek 1: 1♦–1♠–1NT–2♣",
           "paragraphs": [
             "1♦ - 1♠;",
             "1N - 2♣ NmF"
@@ -262,6 +281,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Örnek 2: 1♣–1♥–1NT–2♦",
           "paragraphs": [
             "1♣ - 1♥;",
             "1N - 2♦ NmF"
@@ -269,6 +289,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Örnek 3: 1♥–1♠–1NT–2♣",
           "paragraphs": [
             "1H - 1♠;",
             "1N - 2♣ NmF"
@@ -276,14 +297,22 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Örnek 4: 1♥–1♠–1NT–2♦",
           "paragraphs": [
             "1♥ - 1♠;",
-            "1N - 2♦ NmF",
+            "1N - 2♦ NmF"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "NmF cevabında Hardy’s Style",
+          "paragraphs": [
             "→NmF’ye cevap verirken iki el de uygunsa 3NT oynayabilmek için Hardy’s Style cevapları kullanırız (OKUNMAYAN RENK 2Lİ !);"
           ]
         },
         {
           "kind": "text",
+          "label": "NmF sonrası açanda fit varsa",
           "paragraphs": [
             "Yeni minor okunduktan sonra açanda fit varsa;",
             "Hardy’s 3x yaparak (3x→okunmayan son renk 2li, 3M 3334 onorlü, 3nt onorsüz 3lü fit) el gösterir."
@@ -291,24 +320,16 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "text",
+          "label": "NmF sonrası açanda fit yoksa",
           "paragraphs": [
-            "Yeni minor okunduktan sonra açanda fit yoksa;"
-          ]
-        },
-        {
-          "kind": "example",
-          "paragraphs": [
-            "2NT ile iyi bir 13p veya 14p gösterir. Artık en az zon oynanacaktır."
-          ]
-        },
-        {
-          "kind": "text",
-          "paragraphs": [
+            "Yeni minor okunduktan sonra açanda fit yoksa;",
+            "2NT ile iyi bir 13p veya 14p gösterir. Artık en az zon oynanacaktır.",
             "Fit yokken 12 ile açmışsa veya kötü bir 13 ise 5li D ile açmışsa 2♦ diğer durumlarda cevapçının 2 majörünü diyerek davet eliyse açtıysa 2 seviyesinde oynanacağını (2NT ye pass geçeceğini) bildirir. Nadiren 12 puanlı bir dengeli ile oyun açılmışsa 3 lü fit ile de bu 2major seçilmelidir. Cevapçının eli GF ise zaten konuşacağı için açanın hala majöre çevirme şansı olacaktır... Cevapçıda 6 kartlı majörle şlem eli varsa 2 majöre 3 major diyerek kozu belirler ve kontrol konuşması (1.Tur-As) yapılmasını ister."
           ]
         },
         {
           "kind": "example",
+          "label": "Fitli örnek: 1♦–1♠–1NT–2♣",
           "paragraphs": [
             "Ör:",
             "1♦ 1♠",
@@ -318,6 +339,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Fitli örnek: 1♣–1♥–1NT–2♦–3♣",
           "paragraphs": [
             "Ör:",
             "1♣1♥",
@@ -327,6 +349,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Fitli örnek: 1♣–1♥–1NT–2♦–3♦",
           "paragraphs": [
             "Ör:",
             "1♣ 1♥",
@@ -356,12 +379,14 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "text",
+          "label": "2/1’in amacı",
           "paragraphs": [
             "→Gerçekten GF elleriyle 2/1 yaparız!"
           ]
         },
         {
           "kind": "example",
+          "label": "1♥–2♣: açanın devamları",
           "paragraphs": [
             "1♥-2♣ (3+)",
             "2♥;5+♥ ya el dengesiz ya da 5322 ya da 5422 ama okunmayan renkte keser yok",
@@ -374,6 +399,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♠–2♥–3♦: dördüncü renk",
           "paragraphs": [
             "1♠-2♥",
             "3♦; 4+D 15+p"
@@ -381,6 +407,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♠–2♦–3♣: dördüncü renk",
           "paragraphs": [
             "1♠-2♦",
             "3♣; 4+C,15+p"
@@ -388,12 +415,14 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♦–2♣: açanın öncelikli devamı",
           "paragraphs": [
             "1♦-2♣ ye açan öncelik sırasına gore; 5+ ♦ ile 2♦ or 3♦, 2nt dengeli, dengesizse 4lü 2♥,2♠"
           ]
         },
         {
           "kind": "text",
+          "label": "2/1 sonrası sıçrama yaklaşımı",
           "paragraphs": [
             "NOT; 2/1 yapıldıktan sonra genelde yer daraltmamak için sıçrayarak konuşmayız ya da bir an önce zona sıçrayıp deklarasyonu kapatmayız."
           ]
@@ -438,6 +467,7 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "1NT açışına doğrudan cevaplar",
           "paragraphs": [
             "1NT - 2♣; davet eliyse 4lü M olmayabilir",
             "2♦, ♥; xfer",
@@ -447,7 +477,13 @@ globalThis.KAOM_STYLE_21 = {
             "3♦; 5-5 minör GF",
             "3♥, ♠; okunan Maj tek diğeri 3’lü, 5-4 minörler",
             "4♣; As sorusu (cevaplar 0-1-2-3)",
-            "4♦,♥; Texas xfers",
+            "4♦,♥; Texas xfers"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "1NT–3♣: minör oyun / şlem araştırması",
+          "paragraphs": [
             "→1NT-3♣; p/c, 3♦ iki renkli gf. 3♦ ye 3♥ trefli,3♠ karoyu gösterirken 3NT puanların majörden olduğunu minör şlemine uygun el olmadığını gösterir. Cevapçı 3NT ye;",
             "4M; bu rengin void olduğunu ve 5 ya da 6 minör cevabı beklediğini söyler.",
             "4NT;NT açanın 5minör seçmesini ister."
@@ -455,6 +491,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1NT–2♣–2♥–2♠: pik daveti",
           "paragraphs": [
             "1NT-2♣",
             "2♥-2♠; 4lü pik davet"
@@ -462,6 +499,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1NT–2♠–2NT: maksimum el, 3'lü fit",
           "paragraphs": [
             "1NT-2♠",
             "2NT; max el 3lü fit"
@@ -469,6 +507,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1NT–2NT–3♣: maksimum el, 3'lü fit",
           "paragraphs": [
             "1NT-2NT",
             "3♣; max el 3 lü fit"
@@ -476,6 +515,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Majör transferi sonrası 4M: dengeli şlem daveti",
           "paragraphs": [
             "1NT - 2♦,♥ (majöre xfer yapıp 4M deyince)",
             "2♥,♠- 4♥, ♠; Dengeli Şlem daveti (Tatlı şlem daveti)"
@@ -483,6 +523,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1NT–2♣–2♥–3♠: kör şlem daveti",
           "paragraphs": [
             "1NT - 2♣",
             "2♥ – 3♠; 4lü kör şlem daveti, dengeli eli olmasa splntr yapardı."
@@ -490,6 +531,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1NT–2♣–2♠–3♥: pik şlem daveti",
           "paragraphs": [
             "1NT - 2♣",
             "2♠ - 3♥; 4lü pik şlem daveti, dengeli eli olmasa splntr yapardı."
@@ -497,12 +539,14 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "text",
+          "label": "Smolen: temel açıklama",
           "paragraphs": [
             "Smolen elleri;"
           ]
         },
         {
           "kind": "example",
+          "label": "Smolen: 5-4 majörle to play / GF",
           "paragraphs": [
             "1NT-2C",
             "2♦ – 2♥, ♠; okunan 5li diğeri 4lü to play",
@@ -511,6 +555,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Smolen örneği: 6♠–4♥",
           "paragraphs": [
             "1NT-2♣",
             "2♦-3♥",
@@ -519,6 +564,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Smolen örneği: 4♠–6♥",
           "paragraphs": [
             "1NT-2C",
             "2♦-3♠",
@@ -549,11 +595,24 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "İmkânsız 2♠: limit tutuş ve el örnekleri",
           "paragraphs": [
             "1♥ - 1NT - 2m den sonra 2S minorde max tutuş limit el gösterir. Mesela ; 1♥ - 1NT -",
             "2♣ - 2♠ diyen oyuncuda K63 4 QJ75 AJT83 gibi bir el beklemek lazım. 2C ye J63 4",
-            "JT75 AJT83 gibi bir elle de 3C diyerek konuşmayı sonlandırır.",
-            "İmkansız 2pikten sonra 3 seviyesinde yeni renk okumak değerler gösterir. 3NT ile 5minor arasında seçimi kolaylaştırma amaçlıdır.",
+            "JT75 AJT83 gibi bir elle de 3C diyerek konuşmayı sonlandırır."
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "3 seviyesinde yeni renk: değer gösterir",
+          "paragraphs": [
+            "İmkansız 2pikten sonra 3 seviyesinde yeni renk okumak değerler gösterir. 3NT ile 5minor arasında seçimi kolaylaştırma amaçlıdır."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "1♥–1NT–2♣/2♦–2♠: açanın rebidleri",
+          "paragraphs": [
             "1♥ · - 1NT",
             "2♣,♦ - 2♠ C,D fiti 10-12 5+ C,D gösterir. 2♠ üstüne açanın konuşmaları;",
             "2NT dengeli, minimum 3♣,♦ minimum",
@@ -562,13 +621,33 @@ globalThis.KAOM_STYLE_21 = {
           ]
         },
         {
-          "kind": "example",
+          "kind": "text",
+          "label": "Örnek el",
           "paragraphs": [
-            "Ör: A83 6 KJT62 Q852",
+            "Ör: A83 6 KJT62 Q852"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "İki devam örneğinin ortak açıklaması",
+          "paragraphs": [
+            "(1) ve (2) deki konuşmalar üstüne Konuşmalar şöyle olmalı:"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Örnek (1): 1♥–1NT–2♦",
+          "paragraphs": [
             "(1) 1♥ - 1NT - 2♦ - ?",
+            "(1) ... 2♠ [cok güzel karo tutuşu] demeli, açan 3♦ [olsun…ilgilenmiyorum] derse, cevapçı",
+            "3♠ [pik değerler var,12p, napalım?] diyebilir, 4♦ [yine de istemiyorum☺]"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Örnek (2): 1♥–1NT–2♥",
+          "paragraphs": [
             "(2) 1♥ - 1NT - 2♥ – ?",
-            "(1) ve (2) deki konuşmalar üstüne Konuşmalar şöyle olmalı: (1) ... 2♠ [cok güzel karo tutuşu] demeli, açan 3♦ [olsun…ilgilenmiyorum] derse, cevapçı",
-            "3♠ [pik değerler var,12p, napalım?] diyebilir, 4♦ [yine de istemiyorum☺]",
             "(2) ... 2♠ [5-5 minorler,davet eli] – 2NT minorler 2-2 veya 3-3, 3m [Bunu seçtim] Açan max elle 3m yerine 3NT. Veya nadiren 3♠ ile değerler gösterip 5m yolu açabilir."
           ]
         }
@@ -602,6 +681,7 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "2♦ açışına ilk cevaplar",
           "paragraphs": [
             "2♦ - 2♥, ♠; to play",
             "2NT; el sorusu GF",
@@ -612,6 +692,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "2♦–2NT: GF el sorgusu ve açanın cevapları",
           "paragraphs": [
             "2♦-2NT (GF H ya da S den GF)",
             "3♣, ♦; kısalık",
@@ -624,18 +705,32 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "2♦–3♣: açanın devamları",
           "paragraphs": [
-            "2♦-3♣ · 2♦-3♦;",
-            "3♦; tek karo · 3♥;6lı kör",
-            "3♥; 6lı kör · 3♠; 3NT diyemeyen el",
-            "3♠; 3NT diyemeyen el · 3NT; Trefl keseri",
-            "3NT; Karo keseri var · 4♣; Void",
-            "4♣; As sorusu · 4♦; As sorusu",
+            "2♦-3♣",
+            "3♦; tek karo",
+            "3♥; 6lı kör",
+            "3♠; 3NT diyemeyen el",
+            "3NT; Karo keseri var",
+            "4♣; As sorusu",
             "4♦; Void"
           ]
         },
         {
           "kind": "example",
+          "label": "2♦–3♦: açanın devamları",
+          "paragraphs": [
+            "2♦-3♦;",
+            "3♥;6lı kör",
+            "3♠; 3NT diyemeyen el",
+            "3NT; Trefl keseri",
+            "4♣; Void",
+            "4♦; As sorusu"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦–2♥/2♠: to play sonrası maksimum açanın devamları",
           "paragraphs": [
             "2♦ - 2♥, ♠; to play,Bunun üzerine açanın konuşması max puan ve dağılımını anlatır;",
             "2NT; 16-17 onör puan, 4522 veya 4531, 4513 olabilir",
@@ -645,6 +740,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "text",
+          "label": "2♦ açışına rakip müdahale ederse",
           "paragraphs": [
             "NOT: 2♦ açışımıza rakip araya girerse; Rakip X ile araya girdiğinde XX’ımız Puan, sonrasındakilerde atacağımız X’lar ceza, diğer konuşmalarımız nf Natürel Renk ile araya girdiğinde X’ımız cezadır"
           ]
@@ -663,11 +759,38 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "1♦–2♥: Reverse Flannery, 5♠+4♥",
           "paragraphs": [
-            "1♦ 2♥ → 5♠ 4♥ 6-9p... (Onorsüz 6 lı pik iyi 4 lü H varken de kullanılabilir(!))",
-            "(1) Açan normal elle pass geçer/düzeltir veya 3C veya 3♦ diyerek 3minor oynama isteğini belirtir.",
-            "(2) Açan 2NT diyerek 2254 1354 olduğunu ve 17-18 puan olduğunu belirtir. Cevapçı pass ya da final kontratı bildirir.",
-            "(3) Açan fitle birlikte iyi karoları da gösteren kayıp sayısı az bir el ile davet etmek için 3 major diyebilir. 2H den sonra açanın GF konuşması yoktur. NOT: 5422 olan kötü bir 10 p ile 1♦ ya 2♥, iyi bir 10p ile 1♦ ya 1♠ deyip sonra 2♣ ye 2nt daveti seçilebilir)...Açandan 1NT gelirse zaten nmf yapılabilir (nmf Davet+)"
+            "1♦ 2♥ → 5♠ 4♥ 6-9p... (Onorsüz 6 lı pik iyi 4 lü H varken de kullanılabilir(!))"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Açanın (1) normal eli: pass/düzelt veya minöre dön",
+          "paragraphs": [
+            "(1) Açan normal elle pass geçer/düzeltir veya 3C veya 3♦ diyerek 3minor oynama isteğini belirtir."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Açanın (2) 2NT rebidi: 2254/1354, 17–18 puan",
+          "paragraphs": [
+            "(2) Açan 2NT diyerek 2254 1354 olduğunu ve 17-18 puan olduğunu belirtir. Cevapçı pass ya da final kontratı bildirir."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Açanın (3) 3M rebidi: fitli davet",
+          "paragraphs": [
+            "(3) Açan fitle birlikte iyi karoları da gösteren kayıp sayısı az bir el ile davet etmek için 3 major diyebilir."
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "2♥ sonrası GF yok",
+          "paragraphs": [
+            "2H den sonra açanın GF konuşması yoktur.",
+            "NOT: 5422 olan kötü bir 10 p ile 1♦ ya 2♥, iyi bir 10p ile 1♦ ya 1♠ deyip sonra 2♣ ye 2nt daveti seçilebilir)...Açandan 1NT gelirse zaten nmf yapılabilir (nmf Davet+)"
           ]
         }
       ]
@@ -709,6 +832,7 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "Minör açış + 1M cevabı sonrası 2NT",
           "paragraphs": [
             "1m-1M",
             "2NT",
@@ -722,6 +846,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Majör açış + 1NT cevabı sonrası 2NT",
           "paragraphs": [
             "1M-1NT",
             "2NT",
@@ -740,6 +865,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♥–1NT–2NT: transfer ve devamı",
           "paragraphs": [
             "1♥ - 1NT",
             "2NT - 3♦; köre xfer yapıp pass ya da 1NT’ geçirip davet yapacak el var(11-12 3lü fit)"
@@ -747,6 +873,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♥–1NT–2NT: şlem araştırması",
           "paragraphs": [
             "1♥-1NT",
             "2NT-3♠",
@@ -755,6 +882,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1♠–1NT–2NT: kör fiti",
           "paragraphs": [
             "1♠-1NT",
             "2NT-3♣",
@@ -788,6 +916,7 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "2NT açışına doğrudan cevaplar",
           "paragraphs": [
             "2NT - 3♣; stayman",
             "3♦, ♥; xfer",
@@ -798,14 +927,28 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "2NT–3♣: Stayman",
           "paragraphs": [
-            "2NT- 3♣",
-            "3♦ - 3♥, ♠; okunan 4lü diğer 5li",
+            "2NT- 3♣"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2NT–3♣–3♦: 4-5 majör",
+          "paragraphs": [
+            "3♦ - 3♥, ♠; okunan 4lü diğer 5li"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2NT–3♣–3NT: 6-4/4-6 majör",
+          "paragraphs": [
             "3NT- 4♦, ♥; 6-4/4-6 eller"
           ]
         },
         {
           "kind": "example",
+          "label": "2NT–3♦/3♥: transfer sonrası fit",
           "paragraphs": [
             "2NT- 3♦, ♥",
             "3♥, ♠; Fit yok (fit yokken 3 seviyesinde alıyoruz)",
@@ -814,6 +957,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "2NT–3♠: minör ası ve devamı",
           "paragraphs": [
             "2NT- 3♠",
             "3NT · 4m; bu minörden as sorusu (cevaplar 1-4/0-3)",
@@ -824,10 +968,17 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "2NT–4♣: karo + majör void",
           "paragraphs": [
             "2NT- 4♣ ( sadece karoya özel majör void’li eller)",
             "4♦ - 4M; Void Wood",
-            "4NT; C’den Void Wood",
+            "4NT; C’den Void Wood"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Transferle tatlı şlem daveti",
+          "paragraphs": [
             "2NT · 3♦, ♥",
             "3♥, ♠ · 4♥, ♠; tatlı şlem daveti, açanda 2 li, cevapçı kısa rengi olsa 4m diyebilirdi"
           ]
@@ -856,13 +1007,15 @@ globalThis.KAOM_STYLE_21 = {
       ],
       "groups": [
         {
-          "kind": "example",
+          "kind": "text",
+          "label": "Inverted Minor sonrası genel yaklaşım",
           "paragraphs": [
             "1m 2m den sonra (veya 1m 2m 2nt den sonra) başka bir renk (2-3 seviyesinde) okunursa bu uzunluk ve değerler gösterir, sıçrama olmadıkça bu renk sonrası 2-3 seviye konuşmaları yine değer gösteri, 3NT mi minör koz mu bu bilgilere göre karar verilir. 4 minör altındaki renklere sıçramalar splinter, 4minör ile 5 minör arasına sıçramalar voidwood’dur."
           ]
         },
         {
           "kind": "example",
+          "label": "Örnek 1: 1♦–2♦–2NT–3♠",
           "paragraphs": [
             "Ör:",
             "1♦ 2♦",
@@ -875,6 +1028,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "Örnek 2: 1♣–2♣–2♥–3♦",
           "paragraphs": [
             "Ör:",
             "1♣ 2♣",
@@ -1017,6 +1171,9 @@ globalThis.KAOM_STYLE_21 = {
         "1NT ye 2♦ uzun herhangi bir majör (en az 6 lı)",
         "2,3,4♥ →P/C",
         "2♦ ya X ile müdahale edilirse;",
+        "Pass →Karolar to play",
+        "XX → P/C",
+        "2M →to play",
         "1NT ye direk 2NT minörler (veya 2 renkli çok güzel el)",
         "1NT ye pass pass tan sonra son yerden 2X balancing (dengeleme). Zon durumuna göre girilebilir. Elde pik kısayken kötü elle bu overcall tercih edilmemeli(Rakip uyandırıp 2S oynayabilir)",
         "Son yerden normal NT ya 7-9 ile, zayıf Nt ye (<15 ler) 10-12 ile dengeleme",
@@ -1049,8 +1206,17 @@ globalThis.KAOM_STYLE_21 = {
           "label": "İlk yerden 2♦: en az 6 kartlı bir majör",
           "paragraphs": [
             "1NT ye 2♦ uzun herhangi bir majör (en az 6 lı)",
-            "2,3,4♥ →P/C",
-            "2♦ ya X ile müdahale edilirse;"
+            "2,3,4♥ →P/C"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦ üzerine kontr: Pass, XX veya 2M",
+          "paragraphs": [
+            "2♦ ya X ile müdahale edilirse;",
+            "Pass →Karolar to play",
+            "XX → P/C",
+            "2M →to play"
           ]
         },
         {
@@ -1137,7 +1303,8 @@ globalThis.KAOM_STYLE_21 = {
           "paragraphs": [
             "1NT – PASS – 2x –DBL Pass Olumsuz cevap. 4 lü maj sorusu ise 4 lü yok. Xfer ise 3 lü değil 2 li.",
             "RDBL → Olumsuz cevap. Pass dan farkı bu renk en az 4lü ve 2 stoperli."
-          ]
+          ],
+          "label": "1NT–Pass–2x–DBL: olumsuz cevaplar"
         },
         {
           "kind": "example",
@@ -1147,7 +1314,8 @@ globalThis.KAOM_STYLE_21 = {
             "2NT→ Davet eli stoper yok.",
             "3x→ Kuvvet var stoper yok.",
             "3NT→ Zon kuvveti var.Yarım stoperli.(Qxx, Kx, Jxxx)"
-          ]
+          ],
+          "label": "1NT–Pass–2x–DBL–Pass–Pass: sürkontr"
         },
         {
           "kind": "example",
@@ -1155,33 +1323,44 @@ globalThis.KAOM_STYLE_21 = {
             "1NT – PASS – 2x –2y 2Maj→ Olumlu cevap var ise öncelikli... 4lü sorusu ise cevap verilir.",
             "PASS→ Olumlu cevap büyük ihtimal yok. Olumlu ise min el. Rakibin rengi belirsiz.",
             "DBL→Olumlu cevap büyük ihtimal yok. Rakibin rengi 4 lü. Tek stoperli."
-          ]
+          ],
+          "label": "1NT–Pass–2x–2y: olumlu cevaplar"
         },
         {
           "kind": "example",
           "paragraphs": [
             "1NT – 2x– DBL → Neg, stayman yerine .. Bu andan itibaren tüm dbllar ceza..."
-          ]
+          ],
+          "label": "1NT–2x–DBL: negatif giriş"
         },
         {
           "kind": "example",
           "paragraphs": [
             "1NT – PASS – PASS –2x",
             "DBL→ Max el, Neg ama defansif el aynı zamanda."
-          ]
+          ],
+          "label": "1NT–Pass–Pass–2x–DBL: maksimum el"
         },
         {
           "kind": "example",
           "paragraphs": [
             "1NT – PASS – PASS –2x",
             "PASS – PASS –DBL → Negative"
+          ],
+          "label": "1NT–Pass–Pass–2x–Pass–Pass–DBL: negatif"
+        },
+        {
+          "kind": "example",
+          "label": "1NT–2x–Pass–Pass–DBL: negatif",
+          "paragraphs": [
+            "1NT – 2x – PASS –PASS",
+            "DBL→ Negative"
           ]
         },
         {
           "kind": "example",
+          "label": "2NT–Pass–Pass–3x–DBL: maksimum el",
           "paragraphs": [
-            "1NT – 2x – PASS –PASS",
-            "DBL→ Negative",
             "2NT – PASS – PASS –3x",
             "DBL→Max el, Neg ama defansif el aynı zamanda."
           ]
@@ -1190,24 +1369,28 @@ globalThis.KAOM_STYLE_21 = {
           "kind": "example",
           "paragraphs": [
             "2NT – 3x – DBL→ Negative..."
-          ]
+          ],
+          "label": "2NT–3x–DBL: negatif"
         },
         {
           "kind": "example",
           "paragraphs": [
             "2NT – 3x– PASS –PASS",
             "DBL→ Negative"
-          ]
+          ],
+          "label": "2NT–3x–Pass–Pass–DBL: negatif"
         },
         {
           "kind": "example",
           "paragraphs": [
             "2NT – PASS – 3x – DBL",
             "PASS→ Olumsuz cevap veya stoper yok. 3x Stayman ise hem stoper varsa hem de olumlu cevap varsa 3 maj ile gosterilir. 3x xfer ise stopere bakılmaksızın olumlu ise gösterilir. 4M ile kabul ediyorduk şimdi 3M ile kabul ederek fiti gösterebileceğiz."
-          ]
+          ],
+          "label": "2NT–Pass–3x–DBL: pas cevabı"
         },
         {
           "kind": "example",
+          "label": "2NT–Pass–3x–DBL–Pass–Pass: sürkontrla devam",
           "paragraphs": [
             "2NT – PASS – 3x – DBL",
             "PASS – PASS - RDBL→ Stoper var. Cevap bekliyor. 3 MAJ→ Diğer majör 4 lü. Stoper olsa rdbl idi.",
@@ -1264,22 +1447,72 @@ globalThis.KAOM_STYLE_21 = {
       ],
       "groups": [
         {
-          "kind": "text",
+          "kind": "example",
+          "label": "2♦ Multi’ye kontr: negatif",
           "paragraphs": [
-            "KONTR : Rakip zayıf 2 Pik açmış kabul edilerek Negative Kontr",
-            "2 ♥ : Rakip zayıf 2 Kör açmış kabul edilerek Negative Kontr",
+            "KONTR : Rakip zayıf 2 Pik açmış kabul edilerek Negative Kontr"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦ Multi’ye 2♥: negatif",
+          "paragraphs": [
+            "2 ♥ : Rakip zayıf 2 Kör açmış kabul edilerek Negative Kontr"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦ Multi’ye 2♠: natürel",
+          "paragraphs": [
             "2 ♠ : Natural, 1Pik açabilecek el"
           ]
         },
         {
           "kind": "example",
+          "label": "2♦ Multi’ye 2NT: dengeli",
           "paragraphs": [
-            "2NT : 15-18 dengeli",
-            "3♣ : Natürel Trefl rengi",
-            "3♦: Natürel Karo rengi",
-            "3 ♥ : Natürel 1H açıp sonra 2H diyecek el.H 5li ise DBL ya da 2NT.",
-            "3 ♠: Natürel ve kuvvetli el, Pik rengi, 1Pik açıp 3Pik diyecek el",
-            "3 NT : Natürel oynamak için genelde bir minördeki alıcılara dayalı el",
+            "2NT : 15-18 dengeli"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦ Multi’ye 3♣: natürel trefl",
+          "paragraphs": [
+            "3♣ : Natürel Trefl rengi"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦ Multi’ye 3♦: natürel karo",
+          "paragraphs": [
+            "3♦: Natürel Karo rengi"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦ Multi’ye 3♥: natürel kör",
+          "paragraphs": [
+            "3 ♥ : Natürel 1H açıp sonra 2H diyecek el.H 5li ise DBL ya da 2NT."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦ Multi’ye 3♠: kuvvetli natürel pik",
+          "paragraphs": [
+            "3 ♠: Natürel ve kuvvetli el, Pik rengi, 1Pik açıp 3Pik diyecek el"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦ Multi’ye 3NT: oynamak için",
+          "paragraphs": [
+            "3 NT : Natürel oynamak için genelde bir minördeki alıcılara dayalı el"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "2♦ Multi’ye 4♣/4♦: minör + majör 5-5",
+          "paragraphs": [
             "4♣: Trefl +major (5/5)",
             "4♦ : Karo +major (5/5)"
           ]
@@ -1403,6 +1636,7 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "2♣–2♦–3♥: koz ve şlem ilgisi",
           "paragraphs": [
             "2♣-2♦",
             "3♥; Koz bu, sadece biraz extraya şlem çıkacak el ( 6+p ile cevapçı şlem düşünebilir)"
@@ -1410,6 +1644,7 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "example",
+          "label": "1M–1NT–4M: as ve şlem fazlası",
           "paragraphs": [
             "1M-1NT",
             "4M; 1 as ve extraya şlem"
@@ -1417,18 +1652,33 @@ globalThis.KAOM_STYLE_21 = {
         },
         {
           "kind": "text",
+          "label": "Namyats: kuvvetli majör açışı",
           "paragraphs": [
-            "Namyats"
+            "Namyats",
+            "4♣ ve 4♦ açışıdır 2 as ve extraya şlem çıkacak voidi olmayan kuvvetli majör elleri anlatır"
           ]
         },
         {
           "kind": "example",
+          "label": "Namyats 4♣: körler",
           "paragraphs": [
-            "4♣ ve 4♦ açışıdır 2 as ve extraya şlem çıkacak voidi olmayan kuvvetli majör elleri anlatır",
             "4♣; Körler, 2 As ve biraz extraya şlem eli",
-            "4♦; Pikler, 2 As ve biraz extraya şlem eli · “ Cevapçının oyunu Açıcıya oynatmaya uygun eli varsa;",
-            "4♣-4♦; sen oyna",
-            "4♦-♥; · “",
+            "4♣-4♦; sen oyna"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Namyats 4♦: pikler",
+          "paragraphs": [
+            "4♦; Pikler, 2 As ve biraz extraya şlem eli · “",
+            "4♦-♥; · “"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Namyats devamı: üst renk ve kayıp kontrolü",
+          "paragraphs": [
+            "Cevapçının oyunu Açıcıya oynatmaya uygun eli varsa;",
             "4♣ ve 4♦ açışlarına Cevapçının belirtilen koz renginin üzerinde bir renk söylemesi “bu renkten 2 kaybın yoksa KK cevabı ver, 2 kayıp varsa koza dön” demektir."
           ]
         }
@@ -1449,24 +1699,51 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "text",
+          "label": "Kuvvetli majör fitinde genel ilke",
           "paragraphs": [
             "Koz fiti en az 4 lü iken 1 e 2 ile başlamayıp konvansiyon kullanılır."
           ]
         },
         {
           "kind": "example",
+          "label": "1♥–2NT: Jacoby",
           "paragraphs": [
             "1♥ 2NT;Jacoby. Açan tek kart gösterir. Yoksa en kötü elle 4♥, diğer dengeliler ile",
-            "3H (16+p) 3NT (14-16p)",
-            "1 majore 3 major:11 civarı puan gf, 4lü fit varken dengeli el, 3 lü fit varken dengesiz el, açan bir üst deklere ile (mathe sorgusu) tek kart sorgulayabilir. Devamında 3NT: koz pik iken mathe sorgusudur, koz kör iken ise sıradaki As ctrl ü soruyor.",
-            "4♣, ♦, ♥:4+fit, 10-12p.",
+            "3H (16+p) 3NT (14-16p)"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "1M–3M: fitli GF",
+          "paragraphs": [
+            "1 majore 3 major:11 civarı puan gf, 4lü fit varken dengeli el, 3 lü fit varken dengesiz el, açan bir üst deklere ile (mathe sorgusu) tek kart sorgulayabilir. Devamında 3NT: koz pik iken mathe sorgusudur, koz kör iken ise sıradaki As ctrl ü soruyor."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "4♣/4♦/4♥: 10-12 puan, 4+ fit",
+          "paragraphs": [
+            "4♣, ♦, ♥:4+fit, 10-12p."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Direkt 4NT: kuvvetli kontrol eli",
+          "paragraphs": [
             "Direkt 4NT:Kuvvetli, Kontroller tam, Yanda güzel bir renk var. Keyler tamsa K da sorup 7 diyebilecek el."
           ]
         },
         {
           "kind": "example",
+          "label": "1♥–4♠: Voidwood",
           "paragraphs": [
-            "1♥ 4♠;Voidwood",
+            "1♥ 4♠;Voidwood"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "1M açışına kontr sonrası devre dışı kalanlar",
+          "paragraphs": [
             "1M (dbl) geldiğinde şunlar devre dışı :f1nt, drury, Jacoby (şimdi truscott dav+), (4♣, ♦, ♥ hala splinterdir)"
           ]
         }
@@ -1486,13 +1763,51 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "text",
+          "label": "Rakibin 3 seviyeli açışına genel yaklaşım",
           "paragraphs": [
-            "Rakip 3x açında 4minor ile naturel araya girmek yerine, 3nt ya da 5minor diyeceğiz. 4 minörlerimiz en az 5-5 el gösterir.",
-            "Rakibin 3x açışına direk 3NT: oynamak için",
-            "(3m)-P-(3NT)-4Diğer minör = bu minor + bir Major (5/5)",
-            "(3♦)-P-(P)-4C= bu minor + bir Major (5/5)",
-            "(3♣)-P-(P)-4♦= bu minor + bir Major (5/5)",
-            "(3M)-P-(P)-4min= bu minor + diğer Major (5/5) (P)-P-(3M)-4min= bu minor + diğer Major (5/5)"
+            "Rakip 3x açında 4minor ile naturel araya girmek yerine, 3nt ya da 5minor diyeceğiz. 4 minörlerimiz en az 5-5 el gösterir."
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "Rakip 3x açtıktan sonra 3NT: oynamak için",
+          "paragraphs": [
+            "Rakibin 3x açışına direk 3NT: oynamak için"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "(3m)–P–(3NT)–4 diğer minör: iki renkli 5-5",
+          "paragraphs": [
+            "(3m)-P-(3NT)-4Diğer minör = bu minor + bir Major (5/5)"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "(3♦)–P–P–4♣: karo + majör 5-5",
+          "paragraphs": [
+            "(3♦)-P-(P)-4C= bu minor + bir Major (5/5)"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "(3♣)–P–P–4♦: trefl + majör 5-5",
+          "paragraphs": [
+            "(3♣)-P-(P)-4♦= bu minor + bir Major (5/5)"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "(3M)–P–P–4min: minör + diğer majör 5-5",
+          "paragraphs": [
+            "(3M)-P-(P)-4min= bu minor + diğer Major (5/5)"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "(P)–P–(3M)–4min: minör + diğer majör 5-5",
+          "paragraphs": [
+            "(P)-P-(3M)-4min= bu minor + diğer Major (5/5)"
           ]
         }
       ]
@@ -1507,8 +1822,15 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "1X–(1NT)–kontr: ceza",
           "paragraphs": [
-            "1X-(1NT)-X; Ceza → 9+puan yeterlidir Rakip 1NT araya girdiğinde zon düşünülmez GF konuşma yoktur",
+            "1X-(1NT)-X; Ceza → 9+puan yeterlidir Rakip 1NT araya girdiğinde zon düşünülmez GF konuşma yoktur"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "1X–(1NT)–2♣: majörler ve devamı",
+          "paragraphs": [
             "1X-(1NT)-2C; Majörler",
             "2♦, ♥, ♠; to play",
             "2NT; Minörler"
@@ -1529,11 +1851,36 @@ globalThis.KAOM_STYLE_21 = {
       "groups": [
         {
           "kind": "example",
+          "label": "1♠–(2♣)–2♦/2♥: 1 tur forcing",
           "paragraphs": [
-            "1♠-(2♣)-2♦, ♥; 1 tur forcing 11+p ya da dağılımsal 8-10p en az 6 kart kaliteli renk",
-            "1♠-(2♣)-2NT; nF 11-12 fitsiz davet",
-            "1M-(2x)-3x; 3+fit 11+p",
-            "→Rakip girdikten sonraki açanın ve cevapçının renk tekrarları NON FORCİNGDİR",
+            "1♠-(2♣)-2♦, ♥; 1 tur forcing 11+p ya da dağılımsal 8-10p en az 6 kart kaliteli renk"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "1♠–(2♣)–2NT: fitsiz davet",
+          "paragraphs": [
+            "1♠-(2♣)-2NT; nF 11-12 fitsiz davet"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "1M–(2x)–3x: 3+ fit",
+          "paragraphs": [
+            "1M-(2x)-3x; 3+fit 11+p"
+          ]
+        },
+        {
+          "kind": "text",
+          "label": "Rakip girdikten sonra renk tekrarları",
+          "paragraphs": [
+            "→Rakip girdikten sonraki açanın ve cevapçının renk tekrarları NON FORCİNGDİR"
+          ]
+        },
+        {
+          "kind": "example",
+          "label": "1♥–(1♠)–2♣–2♦–(P)–3♣",
+          "paragraphs": [
             "1♥-(1♠)-2♣",
             "2♦- (P)- 3♣; nF, cevapçı rengini tekrar ettii 10-11 6 lı trefl"
           ]
