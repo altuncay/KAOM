@@ -22,11 +22,32 @@ header .brand{display:flex;align-items:center;justify-content:center;gap:10px}
 header .brand img{width:48px;height:48px;object-fit:contain;border-radius:50%;opacity:.75}
 header .brand-copy{text-align:left}
 header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.home-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#184e3a 0%,#24734e 58%,#72875a 100%);box-shadow:0 12px 28px rgba(27,83,56,.18);padding:26px 16px 28px}
+.home-hero::after{content:"";position:absolute;width:210px;height:210px;right:-84px;top:-112px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 46px rgba(255,255,255,.025);pointer-events:none}
+.home-hero .brand,.home-intro{position:relative;z-index:1}
+.home-hero .brand img{width:58px;height:58px;padding:4px;background:rgba(255,255,255,.94);opacity:1;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.home-hero h1{font-size:clamp(22px,6vw,27px);letter-spacing:-.025em}
+.home-hero p{font-size:14px}
+.home-intro{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.home-intro span{display:block;color:var(--mu);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.home-intro strong{display:block;font-size:17px;line-height:1.35}
 footer.club-note{margin:18px 2px 0;text-align:center;color:var(--mu);font-size:12px;line-height:1.55}
-.home-categories{display:grid;gap:14px}
-.home-categories .tile{min-height:120px;padding:20px}
-.home-categories .tile b{font-size:20px}
-.home-categories .tile small{max-width:85%;margin-top:5px;font-size:14px}
+.home-categories{display:grid;gap:12px}
+.home-categories .tile{min-height:116px;padding:19px;border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 20px rgba(32,75,47,.16);transition:transform .18s ease,box-shadow .18s ease}
+.home-categories .tile::before{content:"";position:absolute;width:142px;height:142px;right:-48px;top:-40px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 17px rgba(255,255,255,.05),0 0 0 36px rgba(255,255,255,.035);pointer-events:none}
+.home-categories .tile b,.home-categories .tile small{position:relative;z-index:2}
+.home-categories .tile b{font-size:20px;max-width:80%;line-height:1.25}
+.home-categories .tile small{max-width:82%;margin-top:6px;font-size:14px;line-height:1.35}
+.home-categories .tile .s{z-index:1;right:17px;top:50%;transform:translateY(-50%);font-size:58px;opacity:.19}
+.home-tile-bidding{background:linear-gradient(118deg,#874426,#a85f3b 62%,#bc8055)}
+.home-tile-style21{background:linear-gradient(118deg,#20583f,#347656 62%,#64875d)}
+.home-tile-signals{background:linear-gradient(118deg,#315966,#477a72 62%,#788b67)}
+.home-tile-tests{background:linear-gradient(118deg,#90502d,#b36e3b 62%,#c39b53)}
+.home-tile-defense{background:linear-gradient(118deg,#385e49,#4b7a5d 62%,#789360)}
+.home-tile-declarer{background:linear-gradient(118deg,#76503a,#9b704d 62%,#af9361)}
+@media(hover:hover){.home-categories .tile:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(32,75,47,.22)}}
+.home-categories .tile:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px rgba(37,99,68,.28)}
+@media(prefers-reduced-motion:reduce){.home-categories .tile{transition:none}}
 .section-back{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;color:var(--tx);font:inherit;cursor:pointer;margin:14px 0}
 .topics{display:grid;gap:10px}
 .topic{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;color:var(--tx);font:inherit;cursor:pointer;box-shadow:var(--sh)}
@@ -170,14 +191,15 @@ function route(page,args=[]){if(restoringHistory)return;const next={page,args};i
 function backToMenu(){history.back()}
 const clubNote=()=>`<footer class="club-note">Testlerdeki örnekler Winning Card Play - Hugh Kelsey(1979) , Çalışma Sayfalarındaki örnekler Rodwell Files - Eric Rodwell(2011) kitaplarından alınmıştır. Tuncay ALTUN-2027</footer>`;
 function home(){route('home');cur=null;
-app.innerHTML=`<header><div class="brand"><img src="kaom_logo.jpeg" alt="KAOM logosu"><div class="brand-copy"><h1>KAOM BRİÇ AKADEMİ</h1><p>Briç öğren, düşün, geliş</p></div></div></header>
+app.innerHTML=`<header class="home-hero"><div class="brand"><img src="kaom_logo.jpeg" alt="KAOM logosu"><div class="brand-copy"><h1>KAOM BRİÇ AKADEMİ</h1><p>Briç öğren, düşün, geliş</p></div></div></header>
+<div class="home-intro"><div><span>Çalışma alanları</span><strong>Bugün ne çalışalım?</strong></div></div>
 <div class="home-categories">
-<button class="tile" style="background:linear-gradient(135deg,#a3410b,#c2410c)" onclick="lessonTopics('beginner-bidding')"><span class="s">♣</span><b>Temel Seviye Deklare</b><small>İlk üç ay için temel konular ve örnekler</small></button>
-<button class="tile" style="background:linear-gradient(135deg,#166534,#16a34a)" onclick="lessonTopics('kaom-style-21')"><span class="s">♥</span><b>KAOM Style 2/1</b><small>Özel anlaşmalar ve devam konuşmaları</small></button>
-<button class="tile" style="background:linear-gradient(135deg,#166534,#15803d)" onclick="signalConventions()"><span class="s">♦</span><b>Haberleşme Sinyallerimiz</b><small>Defans anlaşmaları ve soru-cevap çalışması</small></button>
-<button class="tile" style="background:linear-gradient(135deg,#c2410c,#ea580c)" onclick="testsHome()"><span class="s">♠</span><b>Defans Testleri</b><small>Basitten zora alıştırmalar</small></button>
-<button class="tile" style="background:linear-gradient(135deg,#166534,#16a34a)" onclick="lessonTopics('defense')"><span class="s">♦</span><b>Defans · İleri Düzey</b><small>Defans teknikleri ve örnekler</small></button>
-<button class="tile" style="background:linear-gradient(135deg,#a3410b,#a15a08)" onclick="lessonTopics('declarer')"><span class="s">♥</span><b>Yer Oyunu · İleri Düzey</b><small>Yer oyunu teknikleri ve örnekler</small></button>
+<button class="tile home-tile-bidding" onclick="lessonTopics('beginner-bidding')"><span class="s">♣</span><b>Temel Seviye Deklare</b><small>İlk üç ay için temel konular ve örnekler</small></button>
+<button class="tile home-tile-style21" onclick="lessonTopics('kaom-style-21')"><span class="s">♥</span><b>KAOM Style 2/1</b><small>Özel anlaşmalar ve devam konuşmaları</small></button>
+<button class="tile home-tile-signals" onclick="signalConventions()"><span class="s">♦</span><b>Haberleşme Sinyallerimiz</b><small>Defans anlaşmaları ve soru-cevap çalışması</small></button>
+<button class="tile home-tile-tests" onclick="testsHome()"><span class="s">♠</span><b>Defans Testleri</b><small>Basitten zora alıştırmalar</small></button>
+<button class="tile home-tile-defense" onclick="lessonTopics('defense')"><span class="s">♦</span><b>Defans · İleri Düzey</b><small>Defans teknikleri ve örnekler</small></button>
+<button class="tile home-tile-declarer" onclick="lessonTopics('declarer')"><span class="s">♥</span><b>Yer Oyunu · İleri Düzey</b><small>Yer oyunu teknikleri ve örnekler</small></button>
 </div>${clubNote()}`;scrollTo(0,0)}
 function testsHome(){route('tests');cur=null;const u=D.filter(o=>st[key(o)]===0).length;
 const testKeys=new Set(D.map(key)),testDone=Object.entries(st).filter(([k,v])=>testKeys.has(k)&&v==1).length;
