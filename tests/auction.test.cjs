@@ -46,6 +46,19 @@ test('calls after three passes are not displayed and are reported', () => {
   assert.equal(warnings.length, 1);
 });
 
+test('opening lead questions C and G have complete corrected auctions', () => {
+  for (const n of ['c', 'g']) {
+    const q = data.find(q => q.t === '1' && q.n === n);
+    const { grid, warnings } = layout(q.bids);
+    assert.deepEqual(warnings, [], n);
+    const calls = grid.flat().filter(Boolean);
+    assert.deepEqual(calls.slice(-3), ['Pass', 'Pass', 'Pass'], n);
+    assert.ok(!calls.includes('?'), n);
+  }
+  assert.equal(data.find(q => q.t === '1' && q.n === 'c').bids[0][3], 'Pass');
+  assert.deepEqual(data.find(q => q.t === '1' && q.n === 'g').bids[3], ['Pass', 'Pass', '', '']);
+});
+
 test('all source auctions preserve their original calls up to auction end', () => {
   for (const q of data.filter(q => q.bids && q.bids.length)) {
     const calls = q.bids.flat();
