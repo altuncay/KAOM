@@ -145,6 +145,56 @@ def join_page_continuations(paragraphs):
     return joined
 
 
+def lesson_nine_layout(paragraphs):
+    preamble = paragraphs[0].splitlines()
+    left_opening, right_opening = preamble[1].split(" · ", 1)
+    left_nt, right_nt_note = preamble[2].split(" · ", 1)
+    right_nt, notes = right_nt_note.split(" Açış minör ise ", 1)
+    left_note, right_note = ("Açış minör ise " + notes).split(", Açış Majör ise ", 1)
+    right_note = "Açış Majör ise " + right_note
+
+    left_calls = []
+    right_calls = []
+    for paragraph in paragraphs[1:6]:
+        for line in paragraph.splitlines():
+            left, separator, right = line.partition(" · ")
+            if left.strip():
+                left_calls.append(left.strip())
+            if separator and right.strip():
+                right_calls.append(right.strip().replace(" · ", " "))
+    for paragraph in paragraphs[6:11]:
+        right_calls.extend(line.strip().replace(" · ", " ")
+                           for line in paragraph.splitlines() if line.strip())
+
+    groups = [
+        {"kind": "example", "paragraphs": [
+            left_opening.strip(), left_nt.strip(), left_note.strip(), *left_calls,
+        ]},
+        {"kind": "example", "paragraphs": [
+            right_opening.strip(), right_nt.strip(), right_note.strip(), *right_calls,
+        ]},
+    ]
+
+    for index in (11, 13):
+        calls = [
+            line.strip()
+            for example in paragraphs[index:index + 2]
+            for line in example.splitlines()
+            if line.strip()
+        ]
+        if calls:
+            groups.append({"kind": "example", "paragraphs": calls})
+    calls = [
+        line.strip()
+        for example in paragraphs[15:]
+        for line in example.splitlines()
+        if line.strip()
+    ]
+    if calls:
+        groups.append({"kind": "example", "paragraphs": calls})
+    return groups
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path)
@@ -190,12 +240,19 @@ def main():
         paragraphs = join_page_continuations(paragraphs)
         if not paragraphs:
             raise ValueError(f"Topic {number} has no content")
-        lessons.append({
+        lesson = {
             "id": f"kaom-style21-{number:02d}",
             "title": title,
             "source": paragraphs,
             "groups": topic_groups(paragraphs),
-        })
+        }
+        if number == 9:
+            lesson["title"] += " konuşmalar"
+            lesson["groups"] = lesson_nine_layout(paragraphs)
+            lesson["source"] = [
+                text for group in lesson["groups"] for text in group["paragraphs"]
+            ]
+        lessons.append(lesson)
 
     data = {
         "id": "kaom-style-21",

@@ -133,6 +133,14 @@ test('KAOM Style 2/1 lessons follow the PDF order and render suit symbols', () =
     group => group.paragraphs.includes('1NT-2♣'),
   );
   assert.ok(firstNotrump.paragraphs.includes('2♥-2♠; 4lü pik davet'));
+  const balanced1819 = globalThis.KAOM_STYLE_21.lessons[8];
+  assert.equal(balanced1819.groups[1].paragraphs[0], '1M-1NT');
+  for (const call of ['1♥- 1NT', '2NT- 3♦; xfer', '1♠- 1NT',
+    '2NT- 3♣; stayman', '3♠; 3NT’ye xfer (3NT ‘ye', '4m minör KK sorusu)']) {
+    assert.ok(balanced1819.groups[1].paragraphs.includes(call), call);
+  }
+  assert.equal(balanced1819.groups.length, 5);
+  assert.ok(balanced1819.groups[4].paragraphs.includes('3♥; 4lü kör'));
   const nmf = lessons[2].groups.find(group => group.paragraphs.includes('1♦ - 1♠;'));
   assert.ok(nmf.paragraphs.includes('1N - 2♣ NmF'));
   assert.ok(lessons[2].source.some(text => text.includes('2NT ye pass geçeceğini')));
