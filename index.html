@@ -42,9 +42,11 @@ footer.club-note{margin:18px 2px 0;text-align:center;color:var(--mu);font-size:1
 .home-tile-bidding{background:linear-gradient(118deg,#874426,#a85f3b 62%,#bc8055)}
 .home-tile-style21{background:linear-gradient(118deg,#20583f,#347656 62%,#64875d)}
 .home-tile-signals{background:linear-gradient(118deg,#315966,#477a72 62%,#788b67)}
+.home-tile-cc{background:linear-gradient(118deg,#465764,#637879 62%,#89916f)}
 .home-tile-tests{background:linear-gradient(118deg,#90502d,#b36e3b 62%,#c39b53)}
 .home-tile-defense{background:linear-gradient(118deg,#385e49,#4b7a5d 62%,#789360)}
 .home-tile-declarer{background:linear-gradient(118deg,#76503a,#9b704d 62%,#af9361)}
+.home-categories a.tile{display:block;color:#fff;text-decoration:none}
 @media(hover:hover){.home-categories .tile:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(32,75,47,.22)}}
 .home-categories .tile:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px rgba(37,99,68,.28)}
 @media(prefers-reduced-motion:reduce){.home-categories .tile{transition:none}}
@@ -197,6 +199,7 @@ app.innerHTML=`<header class="home-hero"><div class="brand"><img src="kaom_logo.
 <button class="tile home-tile-bidding" onclick="lessonTopics('beginner-bidding')"><span class="s">♣</span><b>Temel Seviye Deklare</b><small>İlk üç ay için temel konular ve örnekler</small></button>
 <button class="tile home-tile-style21" onclick="lessonTopics('kaom-style-21')"><span class="s">♥</span><b>KAOM Style 2/1</b><small>Özel anlaşmalar ve devam konuşmaları</small></button>
 <button class="tile home-tile-signals" onclick="signalConventions()"><span class="s">♦</span><b>Haberleşme Sinyallerimiz</b><small>Defans anlaşmaları ve soru-cevap çalışması</small></button>
+<a class="tile home-tile-cc" href="content/kaom-cc-2026.pdf" target="_blank" rel="noopener"><span class="s">♣</span><b>KAOM CC - 2026</b><small>PDF · 2 sayfa · Yakınlaştırıp inceleyin</small></a>
 <button class="tile home-tile-tests" onclick="testsHome()"><span class="s">♠</span><b>Defans Testleri</b><small>Basitten zora alıştırmalar</small></button>
 <button class="tile home-tile-defense" onclick="lessonTopics('defense')"><span class="s">♦</span><b>Defans · İleri Düzey</b><small>Defans teknikleri ve örnekler</small></button>
 <button class="tile home-tile-declarer" onclick="lessonTopics('declarer')"><span class="s">♥</span><b>Yer Oyunu · İleri Düzey</b><small>Yer oyunu teknikleri ve örnekler</small></button>

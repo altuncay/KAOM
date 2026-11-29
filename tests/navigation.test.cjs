@@ -40,6 +40,10 @@ test('home presents the academy areas and keeps tests accessible', () => {
   assert.ok(app.innerHTML.indexOf('KAOM Style 2/1') < app.innerHTML.indexOf('Defans Testleri'));
   assert.ok(app.innerHTML.indexOf('KAOM Style 2/1') < app.innerHTML.indexOf('Haberleşme Sinyallerimiz'));
   assert.ok(app.innerHTML.indexOf('Haberleşme Sinyallerimiz') < app.innerHTML.indexOf('Defans Testleri'));
+  assert.ok(app.innerHTML.indexOf('Haberleşme Sinyallerimiz') < app.innerHTML.indexOf('KAOM CC - 2026'));
+  assert.ok(app.innerHTML.indexOf('KAOM CC - 2026') < app.innerHTML.indexOf('Defans Testleri'));
+  assert.match(app.innerHTML, /href="content\/kaom-cc-2026\.pdf" target="_blank" rel="noopener"/);
+  assert.ok(fs.existsSync('content/kaom-cc-2026.pdf'));
   assert.ok(app.innerHTML.indexOf('Temel Seviye Deklare') < app.innerHTML.indexOf('KAOM Style 2/1'));
   assert.match(app.innerHTML, /Defans Testleri/);
   assert.match(app.innerHTML, /Defans · İleri Düzey/);
