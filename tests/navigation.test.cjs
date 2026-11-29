@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 require('../content/bridge-lessons.js');
+require('../content/basic-bidding.js');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
@@ -22,7 +23,7 @@ function application(initialState = {}) {
   };
   const context = vm.createContext({
     document: { getElementById: () => app }, localStorage: storage, navigator: {},
-    BRIDGE_LESSONS: globalThis.BRIDGE_LESSONS, history,
+    BRIDGE_LESSONS: globalThis.BRIDGE_LESSONS, BIDDING_LESSONS: globalThis.BIDDING_LESSONS, history,
     scrollTo() {}, addEventListener(name, fn) { events[name] = fn; }, setTimeout() {},
   });
   vm.runInContext(script, context);
@@ -32,6 +33,7 @@ function application(initialState = {}) {
 test('home presents the three academy areas and keeps tests accessible', () => {
   const { context, app } = application({ '1-a': 1 });
   assert.match(app.innerHTML, /KAOM BRİÇ AKADEMİ/);
+  assert.ok(app.innerHTML.indexOf('Temel Seviye Deklare') < app.innerHTML.indexOf('Defans Testleri'));
   assert.match(app.innerHTML, /Defans Testleri/);
   assert.match(app.innerHTML, /Defans · İleri Düzey/);
   assert.match(app.innerHTML, /Yer Oyunu · İleri Düzey/);
@@ -61,6 +63,21 @@ test('browser back and forward navigate between menus without duplicate entries'
   vm.runInContext('backToMenu()', context);
   history.back();
   assert.match(app.innerHTML, /KAOM BRİÇ AKADEMİ/);
+});
+
+test('all beginner bidding slides are available in presentation order', () => {
+  const { context, app } = application();
+  const lessons = globalThis.BIDDING_LESSONS.groups[0].lessons;
+  vm.runInContext("lessonTopics('beginner-bidding')", context);
+  assert.equal((app.innerHTML.match(/onclick="lessonShow\('beginner-bidding'/g) || []).length, lessons.length);
+  for (const lesson of lessons) {
+    vm.runInContext(`lessonShow('beginner-bidding','${lesson.id}')`, context);
+    assert.ok(app.innerHTML.includes(lesson.title), lesson.id);
+    assert.ok(app.innerHTML.includes('kaynak konu anlatımı'), lesson.id);
+    for (const image of lesson.source.flatMap(block => block.items).filter(item => item.type === 'image')) {
+      assert.ok(app.innerHTML.includes(image.src), `${lesson.id}: ${image.src}`);
+    }
+  }
 });
 
 test('the requested attribution appears on both main and test menus', () => {
