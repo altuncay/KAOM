@@ -20,13 +20,15 @@ Sunumun 15 slaydı, sunum sırasıyla birer ders olarak aktarılmıştır. Bu bi
 | 14 | Key Kart Sorusu ve Cevapları | — |
 | 15 | Cevapçının GF konuşmaları | — |
 
-Slayt 2 ve 4–9 yalnızca resim içeren şemalardır; başlıklar görsel olarak okunmuştur. 7. slaydın kesilmiş son soru işareti PDF sayfa 11'den tamamlanmıştır. Her şema için hem sunumdaki özgün PNG baytları hem ilgili PDF sayfasının 180 dpi görüntüsü gösterilir; 4. slaytta sağdaki kesilmiş yazı ve 7. slaytta kesilmiş başlık PDF'de tamamdır. PDF sırası 7/8. slaytlarda ters olsa da ders sırası sunumu izler. PDF'nin diğer sayfaları sunumun ilgili slaytları değildir ve derslere eklenmemiştir.
+Slayt 2 ve 4–9 yalnızca resim içeren şemalardır; başlıklar görsel olarak okunmuştur. 7. slaydın kesilmiş son soru işareti PDF sayfa 11'den tamamlanmıştır. Kaynak verisinde hem sunumdaki özgün PNG hem ilgili PDF sayfasının 180 dpi görüntüsü korunur; okuyucuda yalnızca daha net PDF görüntüsü ve büyütme bağlantısı gösterilir. 4. slaytta sağdaki kesilmiş yazı ve 7. slaytta kesilmiş başlık PDF'de tamamdır. PDF sırası 7/8. slaytlarda ters olsa da ders sırası sunumu izler. PDF'nin diğer sayfaları sunumun ilgili slaytları değildir ve derslere eklenmemiştir.
 
 Kaynaklar farklı dönemlerdendir (PDF 2019, sunum 2026). Slayt 2'deki akış şeması 13–22 puan dışına pas dalı gösterirken, slayt 3 bazı 11–12 puanlık açışları anlatır; bu kaynak içi fark birleştirilip düzeltilmemiştir. 8. slayt 6+ majör kart için yanıtı okuyucuya bırakır; yanıt üretilmemiştir. Akış şemaları, içerdiği sorular ve cevaplarıyla birlikte sürekli anlatım olarak korunmuştur; hiçbirine yapay alıştırma oluşturulmamıştır. Briç içeriği bağımsız olarak doğrulanmamıştır. Metin slayt XML'inden, şekiller görsellerden aktarılmıştır; görsel metnin erişilebilir metin dökümü yoktur. Wingdings U+F0E0 ok karakteri `→` olarak dönüştürülmüştür. 15. slayttaki dört örnek metin kutusu konumlarına göre sıralanır; biçimlendirme ve iki sütunlu yerleşim korunmaz.
 
 ## Okuyucu sözleşmesi
 
 Her dersin `id`, `title`, `parentId`, `sourceLabel`, `reflectionPrompt`, `introParagraphs`, `exerciseStatus`, `exerciseNote`, `source`, `exercise` alanları mevcut okuyucuyla uyumludur. `sourceSlide` 1'den başlayan sunum sırası, `sourceSlideXml` PPTX içindeki kaynak, `pdfPage` eşleşen 1'den başlayan PDF sayfası veya `null` değeridir. `source` sıralı `{sourceParagraph, items}` bloklarıdır; numaralar **ders içinde** 1'den başlayan blok kimlikleridir, fiziksel paragraf numarası değildir. `items` metin `{type:"text",text}` veya görsel `{type:"image",src,alt,widthEmu,heightEmu}` içerir; görsellere `sourceMedia` ya da `pdfPage` kaynak bilgisi eklenmiştir. Görsel yolları site köküne göredir. `introParagraphs` tüm blok kimliklerini içerir; tüm dersler `study_only` ve `exercise: null` değerindedir. Kaynak akışını ve resimlerin en-boy oranını koruyun, metni güvenli biçimde gösterin.
+
+Temel kurs okuyucusu metindeki deklarelerde C/D/H/S harflerini renkli ♣/♦/♥/♠ sembolleri, tek başına N sanzatu kısaltmasını NT olarak gösterir; kaynak metin değiştirilmez. PDF şemaları kendi orijinal içeriğiyle görüntülenir.
 
 ## Yeniden üretme ve test
 

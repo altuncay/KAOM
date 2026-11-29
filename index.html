@@ -41,6 +41,22 @@ footer.club-note{margin:18px 2px 0;text-align:center;color:var(--mu);font-size:1
 .lesson-intro{border-left:4px solid #f97316;padding-left:12px}
 .lesson-answer{margin-top:14px}
 .lesson-feedback{margin-top:12px;font-weight:700;color:var(--tx)}
+.beginner-banner{background:linear-gradient(125deg,#d9f3d4,#fff0d9);color:#244b30;border:1px solid #b8dcae;border-radius:20px;padding:18px;margin:0 0 16px}
+.beginner-banner strong{display:block;font-size:18px}.beginner-banner p{margin:4px 0 0;font-size:14px}
+.beginner-suits{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.beginner-suits span{background:#fff;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700;color:#244b30}
+.beginner-suits b,.beginner-suit{font-size:1.35em;font-weight:800;line-height:1}
+.beginner-topics .topic{border-left:5px solid #76bd71}
+.beginner-topics .topic:nth-child(even){border-left-color:#f59b43}
+.beginner-number{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:#e1f4dd;color:#256a35;font-weight:800}
+.beginner-topics .topic:nth-child(even) .beginner-number{background:#ffead3;color:#99430b}
+.beginner-card{border-top:5px solid #f59b43}
+.beginner-card .lab{color:#2b7c3d}
+.beginner-source p{background:var(--bg);border-left:4px solid #87c77a;border-radius:10px;padding:12px;margin:0 0 10px}
+.beginner-source p:nth-child(even){border-left-color:#f5a550}
+.beginner-source p:has(img){background:transparent;border:0;padding:0}
+.beginner-zoom{display:inline-block;margin:0 0 12px;color:var(--tx);font-weight:700}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .beginner-card .lab{color:#a7e8a8}}
 .st{display:flex;gap:8px;justify-content:center;margin-top:12px;font-size:13px}.st span{background:rgba(255,255,255,.2);padding:4px 12px;border-radius:99px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{border:0;border-radius:20px;padding:16px 14px;color:#fff;text-align:left;cursor:pointer;box-shadow:var(--sh);font:inherit;position:relative;overflow:hidden;min-height:112px}
@@ -127,18 +143,36 @@ const content=block.items.map(item=>item.type==='text'?sym(escapeHtml(item.text)
 `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy" style="width:${Math.round(item.widthEmu/914400*96)}px">`).join('');
 return content?`<p>${content}</p>`:'';
 }).join('')}
+function beginnerText(text){
+const symbols={C:'♣',D:'♦',H:'♥',S:'♠'};
+return escapeHtml(text).replace(/\b([1-7])([CDHS]+|N(?!T))(?![A-Za-z])|[♠♥♦♣]/g,(match,level,suits)=>{
+if(level&&suits==='N')return level+'NT';
+const values=level?suits.split('').map(s=>symbols[s]):[match];
+return (level||'')+values.map(s=>`<span class="beginner-suit ${SU[s]}">${s}</span>`).join('');
+});
+}
+function beginnerBlocks(lesson){
+return lesson.source.flatMap(block=>block.items).filter(item=>item.type==='text'
+?!item.text.startsWith('Aynı şemanın daha net PDF kaynağı')
+:!lesson.pdfPage||item.pdfPage===lesson.pdfPage).map(item=>item.type==='text'
+?`<p>${beginnerText(item.text)}</p>`
+:`<p><img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt)}" loading="lazy"></p><a class="beginner-zoom" href="${escapeHtml(item.src)}" target="_blank" rel="noopener">🔍 Şemayı büyüt</a>`).join('');
+}
 function lessonTopics(groupId){route('topics',[groupId]);cur=null;const group=lessonGroup(groupId);
+const beginner=groupId==='beginner-bidding';
 const title=groupId==='beginner-bidding'?'Temel Seviye Deklare':groupId==='defense'?'Defans · İleri Düzey':'Yer Oyunu · İleri Düzey';
 app.innerHTML=`<button class="section-back" onclick="backToMenu()">← Ana Sayfa</button><header><div class="brand"><img src="kaom_logo.jpeg" alt="KAOM logosu"><div class="brand-copy"><h1>${title}</h1><p>Konu seçerek çalışmaya başla</p></div></div></header>
-<div class="topics">${group.lessons.map(lesson=>`<button class="topic${lesson.parentId?' child':''}" onclick="lessonShow('${groupId}','${lesson.id}')"><span class="topic-name">${lesson.sourceLabel?escapeHtml(lesson.sourceLabel)+' ':''}${escapeHtml(lesson.title)}</span><span class="topic-state">${lesson.exercise?(st[lessonKey(lesson)]===1?'✅ Bildim':st[lessonKey(lesson)]===0?'😅 Tekrar et':'Alıştırma'):'Konu anlatımı'} ›</span></button>`).join('')}</div>`;scrollTo(0,0)}
+${beginner?`<div class="beginner-banner"><strong>Birlikte adım adım öğrenelim</strong><p>Konuları sırayla inceleyebilir, istediğin zaman tekrar dönebilirsin.</p><div class="beginner-suits"><span><b class="s">♠</b> Pik</span><span><b class="r">♥</b> Kör</span><span><b class="d">♦</b> Karo</span><span><b class="c">♣</b> Trefl</span></div></div>`:''}
+<div class="topics${beginner?' beginner-topics':''}">${group.lessons.map((lesson,i)=>`<button class="topic${lesson.parentId?' child':''}" onclick="lessonShow('${groupId}','${lesson.id}')">${beginner?`<span class="beginner-number">${i+1}</span>`:''}<span class="topic-name">${lesson.sourceLabel?escapeHtml(lesson.sourceLabel)+' ':''}${beginner?beginnerText(lesson.title):escapeHtml(lesson.title)}</span><span class="topic-state">${beginner?'›':lesson.exercise?(st[lessonKey(lesson)]===1?'✅ Bildim':st[lessonKey(lesson)]===0?'😅 Tekrar et':'Alıştırma')+' ›':'Konu anlatımı ›'}</span></button>`).join('')}</div>`;scrollTo(0,0)}
 function lessonShow(groupId,lessonId){route('lesson',[groupId,lessonId]);cur=null;const group=lessonGroup(groupId),lesson=group.lessons.find(item=>item.id===lessonId),exercise=lesson.exercise;
+const beginner=groupId==='beginner-bidding';
 const blocks=ids=>lesson.source.filter(block=>ids.includes(block.sourceParagraph));
 const intro=exercise?lessonBlocks(blocks(exercise.introParagraphs||[])):'';
 const courseLabel=groupId==='beginner-bidding'?'Temel Seviye Deklare':`${groupId==='defense'?'Defans':'Yer oyunu'} · İleri düzey`;
 app.innerHTML=`<div class="top"><button onclick="backToMenu()">← Konular</button><div style="flex:1"></div><img class="club-logo" src="kaom_logo.jpeg" alt="KAOM logosu"></div>
-<div class="card"><div class="lab">${courseLabel}</div><h1 class="lesson-title">${lesson.sourceLabel?escapeHtml(lesson.sourceLabel)+' ':''}${escapeHtml(lesson.title)}</h1>
-${exercise?`${intro?`<div class="lab">Öneri</div><div class="lesson-source lesson-intro">${intro}</div>`:''}<div class="lab">Örnek soru</div><div class="lesson-source">${lessonBlocks(blocks(exercise.questionParagraphs))}</div>`:`<div class="lab">Konu anlatımı ve örnekler</div><div class="lesson-source">${lessonBlocks(lesson.source)}</div>`}</div>
-${exercise?`<div id="lesson-answer"><button class="btn" onclick="lessonReveal('${groupId}','${lessonId}')">👀 Cevabı göster</button></div>`:`<div class="warn">Bu başlık için ayrı bir soru-cevap henüz hazırlanmadı; kaynak konu anlatımı yukarıdadır.</div>`}`;scrollTo(0,0)}
+<div class="card${beginner?' beginner-card':''}"><div class="lab">${courseLabel}${beginner?` · ${lesson.sourceSlide} / ${group.lessons.length}`:''}</div><h1 class="lesson-title">${lesson.sourceLabel?escapeHtml(lesson.sourceLabel)+' ':''}${beginner?beginnerText(lesson.title):escapeHtml(lesson.title)}</h1>
+${exercise?`${intro?`<div class="lab">Öneri</div><div class="lesson-source lesson-intro">${intro}</div>`:''}<div class="lab">Örnek soru</div><div class="lesson-source">${lessonBlocks(blocks(exercise.questionParagraphs))}</div>`:`<div class="lab">Konu anlatımı ve örnekler</div><div class="lesson-source${beginner?' beginner-source':''}">${beginner?beginnerBlocks(lesson):lessonBlocks(lesson.source)}</div>`}</div>
+${exercise?`<div id="lesson-answer"><button class="btn" onclick="lessonReveal('${groupId}','${lessonId}')">👀 Cevabı göster</button></div>`:beginner?'':`<div class="warn">Bu başlık için ayrı bir soru-cevap henüz hazırlanmadı; kaynak konu anlatımı yukarıdadır.</div>`}`;scrollTo(0,0)}
 function lessonReveal(groupId,lessonId){const lesson=lessonGroup(groupId).lessons.find(item=>item.id===lessonId),exercise=lesson.exercise;
 const answer=lesson.source.filter(block=>exercise.answerParagraphs.includes(block.sourceParagraph));
 document.getElementById('lesson-answer').innerHTML=`<div class="card lesson-answer"><div class="lab">Kaynağın açıklaması</div><div class="lesson-source">${lessonBlocks(answer)}</div></div>

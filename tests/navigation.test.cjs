@@ -72,12 +72,31 @@ test('all beginner bidding slides are available in presentation order', () => {
   assert.equal((app.innerHTML.match(/onclick="lessonShow\('beginner-bidding'/g) || []).length, lessons.length);
   for (const lesson of lessons) {
     vm.runInContext(`lessonShow('beginner-bidding','${lesson.id}')`, context);
-    assert.ok(app.innerHTML.includes(lesson.title), lesson.id);
-    assert.ok(app.innerHTML.includes('kaynak konu anlatımı'), lesson.id);
-    for (const image of lesson.source.flatMap(block => block.items).filter(item => item.type === 'image')) {
+    assert.ok(app.innerHTML.replace(/<[^>]*>/g, '').includes(lesson.title), lesson.id);
+    const images = lesson.source.flatMap(block => block.items).filter(item => item.type === 'image');
+    for (const image of images.filter(item => item.pdfPage)) {
       assert.ok(app.innerHTML.includes(image.src), `${lesson.id}: ${image.src}`);
     }
+    for (const image of images.filter(item => !item.pdfPage)) {
+      assert.ok(!app.innerHTML.includes(image.src), `${lesson.id}: duplicate slide image`);
+    }
+    assert.equal((app.innerHTML.match(/<img src="content\/basic-bidding-images\//g) || []).length, lesson.pdfPage ? 1 : 0);
   }
+});
+
+test('beginner bidding notation is rendered as distinct coloured suit symbols', () => {
+  const { context, app } = application();
+  vm.runInContext("lessonShow('beginner-bidding','beginner-bidding-01')", context);
+  const text = app.innerHTML.replace(/<[^>]*>/g, '');
+  assert.match(text, /5\+ adet MAJÖR \(1♥ 1♠\)/);
+  assert.match(text, /3\+ adet MİNÖR \(1♣ 1♦\)/);
+  assert.match(text, /2♦♥♠, 3♣♦♥♠, 4♣♦♥♠/);
+  assert.match(text, /1NT : dengeli/);
+  for (const suit of ['s', 'r', 'd', 'c']) assert.match(app.innerHTML, new RegExp(`class="beginner-suit ${suit}"`));
+  vm.runInContext("lessonShow('beginner-bidding','beginner-bidding-15')", context);
+  const examples = app.innerHTML.replace(/<[^>]*>/g, '');
+  assert.match(examples, /1♦ - 1♠;[\s\S]*2NT - 3♣/);
+  assert.match(examples, /New Minor Forcing \(NmF\)/);
 });
 
 test('the requested attribution appears on both main and test menus', () => {
